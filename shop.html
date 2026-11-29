@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>选择商品 - Oua0的商店</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background-color: #050505; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  .top-bar { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; }
+  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .top-logo span { color: #00ff66; }
+  .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 120px; }
+  .section-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+  
+  /* 卡片样式 */
+  .mod-card { background: #0a0a0a; border-radius: 16px; overflow: hidden; margin-bottom: 20px; border: 1px solid #222; }
+  .mod-card img { width: 100%; height: auto; display: block; }
+  .mod-info { padding: 20px; }
+  .mod-title { font-size: 22px; font-weight: bold; margin-bottom: 10px; color: #fff; }
+  .mod-desc { font-size: 14px; color: #888; line-height: 1.5; margin-bottom: 20px; }
+  .mod-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+  .price-info { display: flex; flex-direction: column; }
+  .price-label { font-size: 12px; color: #888; margin-bottom: 5px; }
+  .price-value { font-size: 24px; font-weight: bold; color: #fff; font-family: 'Share Tech Mono', monospace; }
+  .buy-btn { background: #ffcc00; color: #000; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .buy-btn svg { width: 20px; height: 20px; fill: #000; }
+
+  /* 底部导航栏 */
+  .bottom-nav { display: flex; justify-content: space-around; align-items: center; background-color: #050505; border-top: 1px solid #1a1a1a; padding: 10px 10px 20px 10px; position: fixed; bottom: 0; width: 100%; z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 11px; gap: 4px; }
+  .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+  .nav-btn-buy { background-color: #00ff66; color: #000; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+  .nav-btn-buy svg { width: 18px; height: 18px; fill: #000; }
+  /* =========================================
+   下面是针对电脑屏幕的专属排版 (屏幕宽度大于768px生效)
+   ========================================= */
+@media (min-width: 768px) {
+  /* 1. 放宽主体容器 */
+  .container, .main-content { max-width: 900px !important; padding: 40px !important; }
+  
+  /* 2. 电脑端主页优化 */
+  .swiper-container { max-width: 800px; margin: 20px auto; }
+  .swiper-slide img { height: 300px; }
+  .button-group { max-width: 600px; margin: 20px auto 0; }
+  
+  /* 3. 电脑端商品卡片（shop.html）横向排列 */
+  .mod-list { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .mod-card { width: calc(50% - 10px); margin-bottom: 0; }
+  
+  /* 4. 电脑端天数选择页 (czk/fker) 左右分栏 */
+  .tier-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; border: none; }
+  .tier-item { border: 1px solid #222; border-radius: 8px; padding: 20px; }
+  .tier-item:hover { border-color: #00ff66; }
+  
+  /* 5. 底部导航栏电脑端居中且变宽 */
+  .bottom-nav { max-width: 900px; left: 50%; transform: translateX(-50%); border-radius: 12px 12px 0 0; border-left: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a; }
+  .nav-item:hover, .nav-btn-buy:hover { opacity: 0.8; }
+  
+  /* 6. 信息页电脑端排版优化 */
+  .feature-box { max-width: 800px; margin: 0 auto 20px; }
+}
+/* 隐藏 Netlify 右下角水印 */
+iframe[title="Netlify"] {
+  display: none !important;
+}
+#netlify-badge, .netlify-badge, a[href*="netlify.com"] {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-logo"><span>⚡</span> Oua0 商店</div>
+  </header>
+  <div class="container">
+    <div class="section-title">选择你要购买的产品</div>
+    <!-- CZK 卡片 -->
+<div class="mod-card">
+  <img src="czk_banner.jpg" alt="CZK 模组">
+  <div class="mod-info">
+    <div class="mod-title">CZK (SHADOW HOOK)</div>
+    <div class="mod-desc">尊享极致体验。视觉、自瞄、内存与皮肤于一体化面板...</div>
+    <div class="mod-bottom">
+      <div class="price-info">
+        <span class="price-label">从</span>
+        <span class="price-value">¥ 26</span>
+      </div>
+      <a href="czk.html" class="buy-btn">
+        <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        立即购买
+      </a>
+    </div>
+  </div>
+</div>
+    <!-- FKER 卡片 -->
+    <div class="mod-card">
+      <img src="fker_banner.jpg" alt="FKER 模组">
+      <div class="mod-info">
+        <div class="mod-title">FKER</div>
+        <div class="mod-desc">强力绕过检测，支持免 Root / 已 Root 设备，解锁所有功能...</div>
+        <div class="mod-bottom">
+          <div class="price-info">
+            <span class="price-label">从</span>
+            <span class="price-value">¥ 17</span>
+          </div>
+          <a href="fker.html" class="buy-btn">
+            <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            立即购买
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页
+    </a>
+    <a href="info.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息
+    </a>
+    <a href="shop.html" class="nav-btn-buy">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买
+    </a>
+  </nav>
+</body>
+</html>

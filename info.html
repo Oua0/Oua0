@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于作弊 - Oua0的商店</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background-color: #050505; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+  .top-bar { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; }
+  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; }
+  .top-logo span { color: #00ff66; }
+  .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 100px; }
+  .section-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+  
+  .feature-box { border: 1px solid #00ff66; border-radius: 8px; margin-bottom: 15px; overflow: hidden; background: rgba(0, 255, 102, 0.05); }
+  .feature-header { padding: 15px 20px; display: flex; align-items: center; gap: 15px; cursor: pointer; font-size: 18px; font-weight: bold; color: #00ff66; }
+  .feature-header img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; }
+  .feature-content { display: none; padding: 0 20px 20px 20px; color: #ccc; font-size: 15px; line-height: 1.8; background: rgba(0,0,0,0.5); border-top: 1px dashed #222; }
+  .feature-box.active .feature-content { display: block; }
+  .feature-content ul { list-style: none; padding-top: 10px; }
+  .feature-content li { margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
+  .feature-content li::before { content: "•"; color: #00ff66; font-weight: bold; }
+  
+  .bottom-nav { display: flex; justify-content: space-around; align-items: center; background-color: #050505; border-top: 1px solid #1a1a1a; padding: 10px 10px 20px 10px; position: fixed; bottom: 0; width: 100%; z-index: 100; }
+  .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 11px; gap: 4px; }
+  .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+  .nav-item.active { color: #00ff66; }
+  .nav-btn-buy { background-color: #00ff66; color: #000; text-decoration: none; font-size: 13px; font-weight: bold; padding: 10px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+  .nav-btn-buy svg { width: 20px; height: 20px; fill: #000; }
+  /* =========================================
+   下面是针对电脑屏幕的专属排版 (屏幕宽度大于768px生效)
+   ========================================= */
+@media (min-width: 768px) {
+  /* 1. 放宽主体容器 */
+  .container, .main-content { max-width: 900px !important; padding: 40px !important; }
+  
+  /* 2. 电脑端主页优化 */
+  .swiper-container { max-width: 800px; margin: 20px auto; }
+  .swiper-slide img { height: 300px; }
+  .button-group { max-width: 600px; margin: 20px auto 0; }
+  
+  /* 3. 电脑端商品卡片（shop.html）横向排列 */
+  .mod-list { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .mod-card { width: calc(50% - 10px); margin-bottom: 0; }
+  
+  /* 4. 电脑端天数选择页 (czk/fker) 左右分栏 */
+  .tier-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; border: none; }
+  .tier-item { border: 1px solid #222; border-radius: 8px; padding: 20px; }
+  .tier-item:hover { border-color: #00ff66; }
+  
+  /* 5. 底部导航栏电脑端居中且变宽 */
+  .bottom-nav { max-width: 900px; left: 50%; transform: translateX(-50%); border-radius: 12px 12px 0 0; border-left: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a; }
+  .nav-item:hover, .nav-btn-buy:hover { opacity: 0.8; }
+  
+  /* 6. 信息页电脑端排版优化 */
+  .feature-box { max-width: 800px; margin: 0 auto 20px; }
+}
+/* 隐藏 Netlify 右下角水印 */
+iframe[title="Netlify"] {
+  display: none !important;
+}
+#netlify-badge, .netlify-badge, a[href*="netlify.com"] {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-logo"><span>⚡</span> Oua0 功能预览</div>
+  </header>
+  <div class="container">
+    <div class="section-title">你想要查看哪个作弊?</div>
+        <!-- CZK 选项 -->
+    <div class="feature-box">
+      <div class="feature-header" onclick="toggleFeature(this)">
+        <img src="czk_icon.png" alt="CZK">
+        CZK (SHADOW HOOK)
+      </div>
+      <div class="feature-content">
+        <ul>
+          <li>支持容器/一体</li>
+          <li>透视 (ESP)</li>
+          <li>自动瞄准 (Aimbot)</li>
+          <li>平滑自动瞄准</li>
+          <li>子弹追踪</li>
+          <li>解锁所有皮肤</li>
+          <li>击杀图标</li>
+          <li>击杀榜</li>
+          <li>击杀播报</li>
+          <li>无后坐力/无准星抖动 (No Flinch)</li>
+          <li>滑铲换弹</li>
+          <li>以及更多功能……</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FKER 选项 -->
+    <div class="feature-box">
+      <div class="feature-header" onclick="toggleFeature(this)">
+        <img src="fker_icon.png" alt="FKER">
+        FKER
+      </div>
+      <div class="feature-content">
+        <ul>
+          <li>支持框架/注入</li>
+          <li>在线资源库更新</li>
+          <li>支持免 Root / 已 Root 设备</li>
+          <li>封禁时长仅 1 至 7 天</li>
+          <li>不会导致 10 年封禁</li>
+          <li>强力绕过检测</li>
+          <li>解锁所有功能</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页
+    </a>
+    <a href="info.html" class="nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息
+    </a>
+    <a href="shop.html" class="nav-btn-buy">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买
+    </a>
+  </nav>
+
+  <script>
+    function toggleFeature(header) {
+      const box = header.parentElement;
+      box.classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
