@@ -13,132 +13,558 @@
   .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 120px; }
   .section-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
   .section-desc { color: #aaa; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
-  .warning-text { color: #ff4d4d; font-size: 14px; font-weight: bold; margin-bottom: 15px; background: rgba(255, 77, 77, 0.1); padding: 10px; border-radius: 6px; border-left: 3px solid #ff4d4d; line-height: 1.6; }
   .tier-list { display: flex; flex-direction: column; margin-bottom: 20px; border-top: 1px solid #222; }
   .tier-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 10px; border-bottom: 1px solid #222; cursor: pointer; transition: 0.2s; border-radius: 6px; }
-  .tier-item.selected { background-color: rgba(0, 255, 102, 0.1); border-left: 4px solid #00ff66; }
-  .tier-left { display: flex; align-items: center; gap: 10px; font-size: 16px; }
-  .tier-right { text-align: right; }
-  .tier-price { font-weight: bold; font-size: 18px; }
-  .check-icon { width: 18px; height: 18px; border-radius: 50%; background: #222; display: flex; justify-content: center; align-items: center; }
-  .tier-item.selected .check-icon { background: #00ff66; }
-  .check-icon svg { fill: #222; width: 12px; height: 12px; }
-  .tier-item.selected .check-icon svg { fill: #000; }
-  .order-total { text-align: right; font-size: 24px; font-weight: bold; color: #00ff66; margin-bottom: 30px; font-family: 'Share Tech Mono', monospace; }
-  .pay-section-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; margin-top: 20px; }
-  .pay-option { background: #111; border: 1px solid #333; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
-  .pay-header { padding: 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: bold; }
-  .pay-header svg { width: 24px; height: 24px; }
-  .pay-content { display: none; padding: 15px; text-align: center; background: #000; border-top: 1px solid #333; }
-  .pay-content img { max-width: 200px; width: 100%; border-radius: 8px; border: 1px solid #333; }
-  .pay-option.active .pay-content { display: block; }
-  .pay-option.active { border-color: #00ff66; }
-  
+.tier-item.selected { background-color: rgba(0, 255, 102, 0.1); border-left: 4px solid #00ff66; }
+.tier-left { display: flex; align-items: center; gap: 15px; font-size: 16px; }
+.cart-icon { background: #00ff66; border-radius: 50%; width: 36px; height: 36px; display: flex; justify-content: center; align-items: center; flex-shrink: 0;}
+.cart-icon svg { fill: #000; width: 20px; height: 20px; }
+.tier-right { text-align: right; }
+.tier-price { font-weight: bold; font-size: 18px; }
+.promo-tier-label{color:#19df73;font-weight:800;}
+.promo-price-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.promo-old-price{color:#777;text-decoration:line-through;font-size:14px;font-weight:500;}
+.promo-new-price{color:#19df73;font-size:20px;font-weight:850;white-space:nowrap;}
+.promo-stock{color:#888;font-size:12px;font-weight:500;}
+.order-total { text-align: right; font-size: 24px; font-weight: bold; color: #00ff66; margin-bottom: 30px; font-family: 'Share Tech Mono', monospace; }
+.pay-section-title { font-size: 16px; font-weight: bold; margin-bottom: 15px; margin-top: 20px; }
+.pay-option { background: #111; border: 1px solid #333; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+.pay-header { padding: 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: bold; }
+.pay-header svg { width: 24px; height: 24px; }
+.pay-content { display: none; padding: 15px; text-align: center; background: #000; border-top: 1px solid #333; }
+.pay-content img { max-width: 200px; width: 100%; border-radius: 8px; border: 1px solid #333; }
+.pay-option.active .pay-content { display: block; }
+.pay-option.active { border-color: #00ff66; }
+  .time-card { background: #0a0a0a; border: 1px solid #333; border-radius: 8px; padding: 20px; margin-top: 30px; margin-bottom: 20px; }
+  .time-title { color: #fff; font-weight: bold; font-size: 16px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+  .time-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #ccc; background: #111; padding: 12px; border-radius: 6px; margin-bottom: 10px;}
+  .time-row span:last-child { color: #fff; font-weight: bold; font-family: 'Share Tech Mono', monospace; }
+  .time-warning { margin-top: 15px; color: #ffcc00; font-size: 13px; background: rgba(255, 204, 0, 0.1); padding: 10px; border-radius: 4px; text-align: center;}
+  .contact-box { background: #0a0a0a; border: 1px solid #00ff66; border-radius: 8px; padding: 20px; margin-bottom: 40px; text-align: center; }
   .bottom-nav { display: flex; justify-content: space-around; align-items: center; background-color: #050505; border-top: 1px solid #1a1a1a; padding: 10px 10px 20px 10px; position: fixed; bottom: 0; width: 100%; z-index: 100; }
   .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 11px; gap: 4px; }
   .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
   .nav-btn-buy { background-color: #00ff66; color: #000; text-decoration: none; font-size: 12px; font-weight: bold; padding: 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
   .nav-btn-buy svg { width: 18px; height: 18px; fill: #000; }
-  @media (min-width: 768px) {
-    .container { max-width: 900px !important; padding: 40px !important; display: flex; flex-wrap: wrap; justify-content: space-between; }
-    .section-title, .section-desc, .warning-text { width: 100%; text-align: center; }
-    #tierList { width: 48%; display: flex; flex-direction: column; }
-    .order-total, .pay-section-title, .pay-option, .contact-box { width: 48%; margin-top: 0; }
-    .bottom-nav { max-width: 900px; left: 50%; transform: translateX(-50%); border-radius: 12px 12px 0 0; border-left: 1px solid #1a1a1a; border-right: 1px solid #1a1a1a; }
-  }
+
+  .compat-notice{margin:0 0 18px;padding:13px 14px;border:1px solid rgba(255,174,0,.35);border-radius:10px;background:linear-gradient(135deg,rgba(255,174,0,.10),rgba(255,90,0,.04));line-height:1.65;font-size:13px;}
+  .compat-title{color:#ffc45c;font-weight:800;font-size:14px;}
+  .compat-how{color:#ccc;margin-top:3px;}
+  .compat-how a{color:#62e99a;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:4px;}
+  .compat-warning{color:#ff8d8d;margin-top:7px;font-weight:700;}
+
 </style>
+<style>
+
+/* UI refinement: visual styles only; original content and assets preserved */
+:root{color-scheme:dark;--ui-bg:#080b10;--ui-panel:#10151d;--ui-panel2:#151c26;--ui-line:rgba(255,255,255,.09);--ui-text:#f4f7fb;--ui-muted:#9aa6b5;--ui-accent:#8cf0bd;--ui-accent-soft:rgba(140,240,189,.12)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(140,240,189,.09),transparent 42%),var(--ui-bg)!important;color:var(--ui-text);font-family:Inter,"SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important;letter-spacing:.01em}
+.top-bar{padding:20px clamp(18px,4vw,32px)!important;border-bottom:1px solid var(--ui-line)!important;background:rgba(8,11,16,.82);backdrop-filter:blur(18px)}
+.top-logo{letter-spacing:.04em!important;font-family:inherit!important;font-size:21px!important}
+.top-logo span{color:var(--ui-accent)!important}
+.container{max-width:760px!important;padding:28px 20px 132px!important}
+.section-title{font-size:clamp(23px,4vw,30px)!important;letter-spacing:-.035em;line-height:1.2;margin-bottom:18px!important}
+.section-desc{color:var(--ui-muted)!important;line-height:1.75!important}
+.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item{border:1px solid var(--ui-line)!important;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015))!important;box-shadow:0 12px 32px rgba(0,0,0,.16);border-radius:18px!important;overflow:hidden}
+.mod-card{margin-bottom:22px!important;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.mod-card:hover{transform:translateY(-3px)!important;border-color:rgba(140,240,189,.35)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important}
+.mod-card img{object-fit:cover}
+.mod-info{padding:22px!important}
+.mod-title{letter-spacing:-.025em}
+.mod-desc{color:var(--ui-muted)!important;line-height:1.75!important}
+.price-value,.new-price,.order-total{color:var(--ui-accent)!important}
+.buy-btn,.nav-btn-buy{background:var(--ui-accent)!important;color:#07110c!important;border-radius:12px!important;clip-path:none!important;box-shadow:0 6px 20px rgba(140,240,189,.15);transition:transform .2s ease,filter .2s ease}
+.buy-btn:hover,.nav-btn-buy:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.tier-list{gap:10px!important;border:0!important}
+.tier-item{padding:17px!important;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.tier-item:hover{transform:translateY(-1px);border-color:rgba(140,240,189,.3)!important}
+.tier-item.selected,.promo-item.selected{background:var(--ui-accent-soft)!important;border:1px solid var(--ui-accent)!important}
+.cart-icon{background:var(--ui-accent)!important;width:40px!important;height:40px!important}
+.cart-icon svg{fill:#07110c!important}
+.tier-price{font-size:18px!important}
+.pay-option{margin-bottom:12px!important}
+.pay-header{padding:18px!important}
+.pay-content{background:rgba(0,0,0,.18)!important}
+.pay-content img{border-radius:14px!important}
+.time-card,.contact-box{padding:22px!important}
+.time-row{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.04);border-radius:10px!important;padding:14px!important}
+.contact-box{border-color:rgba(140,240,189,.28)!important}
+.bottom-nav{background:rgba(8,11,16,.88)!important;backdrop-filter:blur(20px);border-top:1px solid var(--ui-line)!important;padding:12px 16px max(18px,env(safe-area-inset-bottom))!important}
+.nav-item{color:#8793a3!important;font-size:12px!important;transition:color .2s}
+.nav-item.active,.nav-item:hover{color:var(--ui-accent)!important}
+.nav-btn-buy{padding:10px 18px!important;gap:4px!important}
+@media(min-width:700px){.container{padding-top:36px!important}.mod-card img{max-height:300px;object-fit:cover}}
+@media(max-width:420px){.mod-info{padding:18px!important}.mod-bottom{gap:12px}.buy-btn{padding:11px 15px!important}.tier-item{padding:14px!important}.top-logo{font-size:19px!important}}
+
+</style>
+
+<style id="reference-inspired-ui">
+:root{color-scheme:dark;--bg:#050505;--panel:#171717;--line:#292929;--muted:#9a9a9a;--accent:#18d968;--accent2:#10bd59}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg)!important;color:#f5f5f5!important;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important}
+.top-bar{background:#050505!important;border-bottom:1px solid #242424!important}
+.top-logo{font-family:inherit!important;letter-spacing:.04em!important}
+.top-logo span{color:var(--accent)!important}
+.main-content,.container{width:min(100%,900px)!important;margin-inline:auto!important;padding:clamp(20px,4vw,36px) clamp(18px,4vw,32px) 130px!important}
+.build-tag{color:#8d8d8d!important;letter-spacing:.12em!important}
+.title-section h1,.section-title{font-weight:750!important;letter-spacing:-.035em!important;line-height:1.2!important}
+.title-logo{letter-spacing:.08em!important}
+.description,.section-desc{color:#aaa!important;line-height:1.8!important}
+.swiper-container{border:1px solid #292929!important;background:#101010!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)!important}
+.swiper-slide img{display:block}
+.btn,.buy-btn,.nav-btn-buy{background:var(--accent)!important;color:#041008!important;border:0!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))!important;font-weight:750!important;box-shadow:none!important}
+.btn-secondary{background:#171717!important;color:#f5f5f5!important;border:1px solid #303030!important}
+.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item,.swiper-container{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)!important}
+.feature-box{background:#171717!important;border:1px solid #292929!important;margin-bottom:18px!important;box-shadow:none!important}
+.feature-header{color:#f4f4f4!important;padding:22px 20px!important;font-size:20px!important;gap:16px!important}
+.feature-header img{width:58px!important;height:58px!important;border-radius:12px!important;background:var(--accent)!important;padding:12px!important;object-fit:contain!important}
+.feature-content{background:transparent!important;border-top:1px solid #292929!important;color:#bdbdbd!important;padding:12px 20px 20px!important;line-height:1.85!important}
+.feature-content div{margin-bottom:8px!important}
+.feature-box.active{border-color:#292929!important}
+.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item{background:#171717!important;border:1px solid #292929!important;box-shadow:none!important}
+.mod-card:hover,.tier-item:hover{border-color:#454545!important;transform:translateY(-2px)!important}
+.price-value,.new-price,.order-total{color:var(--accent)!important}
+.tier-item.selected,.promo-item.selected{background:rgba(24,217,104,.1)!important;border:1px solid var(--accent)!important}
+.cart-icon{background:var(--accent)!important}
+.time-row{background:#101010!important;border-radius:0!important}
+.contact-box{border-color:#2b2b2b!important}
+.bottom-nav{background:rgba(5,5,5,.97)!important;border-top:1px solid #292929!important;backdrop-filter:blur(16px);padding:12px 12px max(18px,env(safe-area-inset-bottom))!important}
+.nav-item{color:#777!important;font-size:12px!important}
+.nav-item.active,.nav-item:hover{color:var(--accent)!important}
+.nav-btn-buy{min-width:86px!important;padding:12px 18px!important}
+@media(min-width:768px){.main-content,.container{max-width:1000px!important}.swiper-slide img{height:340px!important}.feature-box{margin-bottom:22px!important}}
+@media(max-width:420px){.feature-header{padding:18px 16px!important;font-size:19px!important}.feature-header img{width:52px!important;height:52px!important}.feature-content{padding:12px 16px 18px!important}.nav-btn-buy{min-width:78px!important;padding:10px 12px!important}}
+</style>
+
+
+<style id="scroll-reveal-ui">
+.scroll-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}}
+</style>
+
+<style id="final-polish">
+:root{--ink:#f5f7f6;--muted:#a5aca8;--green:#18d968;--green-dim:rgba(24,217,104,.12);--edge:rgba(255,255,255,.10);--panel:#171919;--panel-hi:#1c2020}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--green)!important;outline-offset:4px!important}
+.top-bar{position:relative;z-index:20;min-height:76px;display:flex;align-items:center}
+.top-logo{font-weight:800;line-height:1.2}
+.main-content,.container{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+.section-title,.panel-heading{letter-spacing:-.035em}
+.description,.section-desc,.intro{max-width:68ch}
+.swiper-container{box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.swiper-slide img{height:clamp(180px,45vw,340px)!important}
+.btn,.buy-btn,.nav-btn-buy,.tab,.feature-toggle{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.btn-primary,.buy-btn,.nav-btn-buy{background:var(--green)!important;color:#041008!important}
+.btn-primary:hover,.buy-btn:hover,.nav-btn-buy:hover{filter:brightness(1.06);box-shadow:0 8px 24px rgba(24,217,104,.18)}
+.btn:active,.buy-btn:active,.nav-btn-buy:active,.tab:active{transform:scale(.985)}
+.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item{box-shadow:0 10px 30px rgba(0,0,0,.16);transition:transform .24s ease,border-color .24s ease,background-color .24s ease}
+.feature-box{position:relative}
+.home-overview{margin-top:clamp(28px,6vw,52px)!important}
+.home-overview .section-title{font-size:clamp(25px,5vw,34px);margin-bottom:8px}
+.home-overview .feature-box{padding:clamp(18px,4vw,26px)!important;margin-bottom:14px!important}
+.trust-section{max-width:900px;margin:clamp(32px,7vw,64px) auto 30px!important;padding:0 clamp(18px,4vw,32px)}
+.trust-section h2{letter-spacing:-.04em}
+.trust-card{position:relative}
+.bottom-nav{padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+.nav-item{min-width:48px;min-height:48px;justify-content:center}
+.nav-item svg{width:22px;height:22px}
+.nav-btn-buy{min-height:60px;min-width:82px}
+/* Product selector and expandable information cards */
+.tabs{position:sticky;top:0;z-index:15;padding:10px 0;background:linear-gradient(#050505 78%,rgba(5,5,5,0));backdrop-filter:blur(8px);margin-bottom:20px}
+.tab{min-height:50px;letter-spacing:.02em}
+.tab:not(.active):hover{color:#fff;border-color:rgba(24,217,104,.45);background:#1d1f1f}
+.panel-heading{margin-top:12px}
+.feature-card{box-shadow:0 12px 28px rgba(0,0,0,.16);transition:border-color .24s ease,background .24s ease,transform .24s ease}
+.feature-card:hover{border-color:#3a4240}
+.feature-toggle{min-height:72px}
+.feature-toggle:hover{background:rgba(255,255,255,.018)}
+.feature-toggle .left{line-height:1.35}
+.feature-toggle img{flex:0 0 auto}
+.feature-toggle .chevron{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(24,217,104,.22);border-radius:50%;font-size:19px}
+.feature-card.open .feature-toggle .chevron{background:var(--green-dim)}
+.feature-content{padding-top:17px;padding-bottom:22px}
+.feature-content p{display:flex;align-items:flex-start;gap:8px}
+.feature-content p:before{content:'•';margin:0;color:var(--green);flex:0 0 auto}
+.reveal{will-change:opacity,transform}
+@media(min-width:760px){.main-content,.container{padding-top:36px!important}.home-overview,.trust-section{max-width:900px}.tabs{top:0}.feature-card{margin-bottom:18px}}
+@media(max-width:480px){.top-bar{min-height:68px}.main-content,.container{padding-left:18px!important;padding-right:18px!important}.nav-item{font-size:11px!important}.nav-btn-buy{min-width:76px!important;min-height:56px;padding:9px 12px!important}.tabs{gap:8px}.tab{padding:13px 8px;font-size:15px}.feature-toggle{gap:10px;padding:17px 15px}.feature-toggle .left{gap:11px}.feature-content{padding:13px 16px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item,.btn,.buy-btn,.nav-btn-buy,.tab,.feature-toggle{transition:none!important}}
+</style>
+
+
+<style id="bold-visual-refresh">
+:root{
+ --bg:#050606;--surface:#111514;--surface2:#171d1a;--line:rgba(255,255,255,.12);
+ --text:#f5f8f6;--muted:#a5b0aa;--green:#19df73;--green2:#09b95a;
+ --glow:rgba(25,223,115,.18)
+}
+html{background:var(--bg)!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -20%,rgba(25,223,115,.12),transparent 48%),var(--bg)!important;color:var(--text)!important}
+.top-bar{background:linear-gradient(180deg,rgba(17,21,19,.98),rgba(5,6,6,.96))!important;border-bottom:1px solid var(--line)!important;box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.top-logo{letter-spacing:.07em!important;text-shadow:0 0 24px rgba(25,223,115,.10)}
+.top-logo span,.title-logo span{color:var(--green)!important}
+.main-content,.container{max-width:980px!important}
+.title-section,.section-title,.panel-heading{letter-spacing:-.045em!important}
+.title-section h1,.section-title{font-weight:850!important}
+.description,.intro,.section-desc{color:#aeb8b2!important}
+.swiper-container{border:1px solid rgba(25,223,115,.25)!important;background:#0c100e!important;box-shadow:0 22px 70px rgba(0,0,0,.48),0 0 0 1px rgba(25,223,115,.035)!important}
+.swiper-slide img{filter:saturate(1.06) contrast(1.02)}
+.button-group{gap:13px!important}
+.btn,.buy-btn,.nav-btn-buy{font-weight:850!important;letter-spacing:.025em!important}
+.btn-primary,.buy-btn,.nav-btn-buy{background:linear-gradient(135deg,#26ed7d,#0fc765)!important;color:#031108!important;box-shadow:0 8px 26px rgba(25,223,115,.14)}
+.btn-primary:hover,.buy-btn:hover,.nav-btn-buy:hover{box-shadow:0 12px 34px rgba(25,223,115,.25)!important;transform:translateY(-2px)}
+.btn-secondary{background:linear-gradient(135deg,#171d1a,#0e1210)!important;border:1px solid rgba(255,255,255,.15)!important}
+.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item,.feature-card{
+ background:linear-gradient(145deg,#171b19 0%,#101311 100%)!important;
+ border:1px solid rgba(255,255,255,.105)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+.feature-box:hover,.mod-card:hover,.pay-option:hover,.tier-item:hover{border-color:rgba(25,223,115,.32)!important;transform:translateY(-3px)}
+.home-overview{position:relative}
+.home-overview .section-title,.trust-section h2{font-size:clamp(28px,5.8vw,40px)!important}
+.home-overview .feature-box{position:relative;overflow:hidden}
+.home-overview .feature-box:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),transparent);opacity:.75}
+.trust-section{border-top:1px solid rgba(255,255,255,.10);padding-top:30px!important}
+.trust-section h2{margin-bottom:10px!important}
+.trust-card{padding:24px 28px!important;margin-bottom:14px!important;border-radius:0!important;position:relative;overflow:hidden}
+.trust-card:after{content:"";position:absolute;right:0;top:0;width:70px;height:70px;background:linear-gradient(135deg,transparent 49%,rgba(25,223,115,.045) 50%);pointer-events:none}
+.trust-card>div{font-size:25px!important;line-height:1.1!important;margin-bottom:12px!important}
+.trust-card h3{font-size:clamp(20px,4.5vw,24px)!important;line-height:1.35!important;margin-bottom:8px!important}
+.trust-card p{font-size:16px!important;line-height:1.65!important;color:#aeb8b2!important}
+.tabs{border-bottom:1px solid rgba(255,255,255,.08)!important}
+.tab{border-radius:2px!important;background:linear-gradient(145deg,#171b19,#0e1210)!important}
+.tab.active{background:linear-gradient(135deg,#26ed7d,#0fc765)!important;box-shadow:0 8px 24px rgba(25,223,115,.18)!important}
+.feature-card{margin-bottom:14px!important}
+.feature-toggle{min-height:66px!important}
+.feature-card.open{border-color:rgba(25,223,115,.38)!important;box-shadow:0 18px 42px rgba(0,0,0,.30),0 0 0 1px rgba(25,223,115,.04)!important}
+.feature-content{background:rgba(0,0,0,.14)!important}
+.bottom-nav{background:rgba(5,6,6,.94)!important;border-top:1px solid rgba(255,255,255,.13)!important;box-shadow:0 -12px 40px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+.nav-item.active{color:var(--green)!important}
+.nav-btn-buy{border-radius:2px!important;min-height:60px!important}
+.price-value,.tier-price,.new-price{color:var(--green)!important}
+.pay-header,.pay-section-title{border-color:var(--line)!important}
+@media(max-width:480px){
+ .top-bar{padding:18px 20px!important}
+ .trust-card{padding:22px 24px!important}
+ .trust-card>div{margin-bottom:11px!important}
+ .trust-card h3{margin-bottom:7px!important}
+ .trust-card p{line-height:1.6!important}
+ .home-overview .feature-box{padding:22px 20px!important}
+ .bottom-nav{padding-top:9px!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="liquid-glass-bottom-nav-fix">
+:root{--glass-green:#19df73;--glass-edge:rgba(255,255,255,.20)}
+html,body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:auto}
+body{padding-bottom:0!important}
+.main-content,.container{padding-bottom:calc(190px + env(safe-area-inset-bottom, 0px))!important;scroll-margin-bottom:190px}
+.bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;z-index:999!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;gap:8px!important;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom, 0px))!important;
+  background:linear-gradient(135deg,rgba(28,32,30,.76),rgba(7,10,9,.68) 55%,rgba(15,20,17,.78))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(185%)!important;backdrop-filter:blur(26px) saturate(185%)!important;
+  border-top:1px solid rgba(255,255,255,.19)!important;
+  box-shadow:0 -10px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
+  isolation:isolate;overflow:hidden;
+}
+.bottom-nav:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),rgba(25,223,115,.38),rgba(255,255,255,.24),transparent);pointer-events:none;z-index:-1}
+.bottom-nav:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% -40%,rgba(255,255,255,.10),transparent 68%);pointer-events:none;z-index:-1}
+.bottom-nav .nav-item{position:relative;z-index:1;min-height:52px;min-width:48px;justify-content:center;color:rgba(235,241,237,.58)!important;transition:color .2s ease,transform .2s ease;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.bottom-nav .nav-item.active,.bottom-nav .nav-item:hover{color:#35f28b!important}
+.bottom-nav .nav-item svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
+.bottom-nav .nav-btn-buy{position:relative;z-index:1;min-height:58px;min-width:82px;padding:10px 17px!important;border:1px solid rgba(255,255,255,.27)!important;border-radius:16px!important;clip-path:none!important;background:linear-gradient(145deg,#36f58b,#0ec966 70%,#0bb85a)!important;color:#031108!important;box-shadow:0 7px 24px rgba(15,220,105,.25),inset 0 1px 0 rgba(255,255,255,.38)!important}
+.bottom-nav .nav-btn-buy svg{fill:#031108!important}
+@media(max-width:480px){
+ .main-content,.container{padding-bottom:calc(205px + env(safe-area-inset-bottom, 0px))!important}
+ .bottom-nav{padding:10px 10px calc(12px + env(safe-area-inset-bottom, 0px))!important;gap:5px!important}
+ .bottom-nav .nav-item{min-width:44px;min-height:50px;font-size:11px!important}
+ .bottom-nav .nav-item svg{width:22px;height:22px}
+ .bottom-nav .nav-btn-buy{min-width:78px;min-height:56px;padding:9px 12px!important;border-radius:14px!important}
+}
+@media(prefers-reduced-transparency:reduce){.bottom-nav{background:rgba(8,12,10,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media(prefers-reduced-motion:reduce){.bottom-nav .nav-item{transition:none!important}}
+</style>
+
+<style id="floating-glass-nav-scroll-fix">
+
+/* Floating liquid-glass capsule navigation + safe scroll clearance */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  display: block !important;
+  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.main-content, .container, .trust-section, .home-overview {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: calc(155px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-margin-bottom: 170px;
+}
+.bottom-nav {
+  position: fixed !important;
+  left: 14px !important;
+  right: 14px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  width: auto !important;
+  max-width: 720px !important;
+  margin-inline: auto !important;
+  min-height: 76px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  gap: 8px !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, rgba(28,34,34,.76), rgba(8,11,12,.78)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  box-shadow: 0 10px 38px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  z-index: 9999 !important;
+  box-sizing: border-box !important;
+}
+.bottom-nav::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 18px auto !important;
+  height: 1px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent) !important;
+  pointer-events: none !important;
+}
+.bottom-nav .nav-item {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+  padding: 5px 2px !important;
+  color: rgba(235,240,240,.62) !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.bottom-nav .nav-item.active,
+.bottom-nav .nav-item[aria-current="page"] {
+  color: #24e879 !important;
+  text-shadow: 0 0 16px rgba(24,217,104,.24) !important;
+}
+.bottom-nav .nav-item svg { width: 23px !important; height: 23px !important; }
+.bottom-nav .nav-btn-buy {
+  flex: 1.15 1 0 !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  padding: 8px 10px !important;
+  border-radius: 20px !important;
+  clip-path: none !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  background: linear-gradient(135deg, #28ed80, #12c963) !important;
+  box-shadow: 0 4px 18px rgba(24,217,104,.22), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  color: #041008 !important;
+}
+@media (min-width: 768px) {
+  .bottom-nav { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(720px, calc(100% - 40px)) !important; }
+}
+@media (max-width: 380px) {
+  .bottom-nav { left: 9px !important; right: 9px !important; gap: 4px !important; padding: 8px !important; min-height: 70px !important; border-radius: 24px !important; }
+  .bottom-nav .nav-item { font-size: 10px !important; }
+  .bottom-nav .nav-item svg { width: 21px !important; height: 21px !important; }
+  .bottom-nav .nav-btn-buy { min-height: 50px !important; border-radius: 17px !important; }
+}
+
+  /* 购物车反馈：进度圆环无停顿衔接为精致双线勾 */
+  .cart-icon { position: relative; overflow: hidden; }
+  .cart-icon svg { transition: opacity .08s linear; }
+  .cart-icon.is-loading svg, .cart-icon.is-done svg { opacity: 0; }
+  .cart-icon.is-loading::after {
+    content: ""; position: absolute; width: 21px; height: 21px; box-sizing: border-box;
+    border: 2.5px solid rgba(0,0,0,.20); border-top-color: #07110c; border-right-color: #07110c;
+    border-radius: 50%; animation: cartSpin .7s linear infinite;
+  }
+  .cart-icon.is-done::after {
+    content: ""; position: absolute; width: 22px; height: 22px;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.8 12.4 8.7 17.2 20.2 5.8' fill='none' stroke='%2307110c' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M4.8 12.4 8.7 16.2 19.2 6.2' fill='none' stroke='%2307110c' stroke-width='1.15' stroke-linecap='round' stroke-linejoin='round' opacity='.42'/%3E%3C/svg%3E");
+    animation: checkDraw .24s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cartSpin { to { transform: rotate(360deg); } }
+  @keyframes checkDraw { from { opacity: 0; transform: scale(.72); clip-path: inset(0 100% 0 0); } to { opacity: 1; transform: scale(1); clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { .cart-icon.is-loading::after { animation-duration: 1.5s; } .cart-icon.is-done::after { animation: none; } }
+
+/* CZK mobile purchase layout repair */
+.tier-list{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important}
+.tier-item{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;width:100%!important;min-width:0!important;gap:12px!important;}
+.tier-left{display:flex!important;align-items:center!important;flex:1 1 auto!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+.tier-right{flex:0 0 auto!important;white-space:nowrap!important;text-align:right!important;}
+.order-total,.pay-section-title,.pay-option,.time-card,.contact-box{width:100%;min-width:0}
+@media(max-width:480px){.tier-item{padding:14px 12px!important}.tier-left{font-size:15px!important}.tier-right,.tier-price{font-size:16px!important}.cart-icon{width:38px!important;height:38px!important}}
+</style>
+
+<style id="purchase-guide-styles">
+.purchase-guide{margin:34px 0 24px}
+.purchase-guide-head{margin-bottom:20px}
+.purchase-guide-title{font-size:clamp(25px,5vw,32px);font-weight:850;letter-spacing:-.04em;color:#f5f5f5;margin-bottom:5px}
+.purchase-guide-subtitle{font-size:15px;color:#aaa;line-height:1.6}
+.guide-timeline{position:relative;display:flex;flex-direction:column;gap:22px}
+.guide-timeline:before{content:"";position:absolute;left:25px;top:28px;bottom:28px;width:2px;background:#292929}
+.guide-step{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);gap:15px;align-items:start}
+.guide-number{position:relative;z-index:1;width:50px;height:50px;display:grid;place-items:center;background:#202020;border:2px solid #363636;color:#35df86;font-family:'Share Tech Mono',monospace;font-weight:900;font-size:16px;letter-spacing:-.04em;clip-path:polygon(0 0,80% 0,100% 20%,100% 100%,20% 100%,0 80%)}
+.guide-panel{min-width:0;padding:20px 22px;background:linear-gradient(145deg,#171717,#101010);border:1px solid #292929;border-radius:0;clip-path:polygon(0 0,96% 0,100% 8%,100% 92%,96% 100%,4% 100%,0 92%);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.guide-panel h3{font-size:18px;font-weight:800;color:#fff;margin:0 0 10px}
+.guide-panel p{font-size:15px;line-height:1.8;color:#bdbdbd;margin:0}
+.guide-panel .time-card{margin:16px 0 0;padding:14px;background:rgba(0,0,0,.28);border-color:#292929;border-radius:12px;box-shadow:none}
+.guide-panel .time-title{font-size:16px;margin-bottom:12px;color:#fff}
+.guide-panel .time-row{font-size:14px;margin-bottom:8px;padding:12px;background:#0b0b0b;border:1px solid #1c1c1c;border-radius:8px}
+.guide-panel .time-row:last-of-type{margin-bottom:0}
+.guide-panel .time-warning{margin-top:12px;padding:11px 12px;background:rgba(255,204,0,.12);border:1px solid rgba(255,204,0,.12);border-radius:8px;color:#ffcc00;font-size:14px;line-height:1.55}
+@media(max-width:420px){
+  .guide-panel{padding:17px 15px}
+  .guide-panel p{font-size:14px}
+  .guide-step{gap:11px;grid-template-columns:50px minmax(0,1fr)}
+  .guide-number{width:50px;height:50px;font-size:16px}
+  .guide-timeline:before{left:24px}
+}
+</style>
+
 </head>
 <body>
   <header class="top-bar">
-    <div class="top-logo"><span>⚡</span> Oua0 订单终端 (CZK)</div>
+    <div class="top-logo"><span>⚡</span> CZK 购买界面</div>
   </header>
   <div class="container">
     <div class="section-title">选择您的级别</div>
     <div class="section-desc">选择你要购买的天数。</div>
-    
-    <div class="warning-text">
-      ⚠️ Czk 容器 一体 卡密不互通，请仔细检查后再购买<br>
-      ❌ vivo iqoo 设备无法使用！
-    </div>
 
+    <div class="compat-notice">
+      <div class="compat-title">注意：iQOO / vivo 大概率无法使用</div>
+      <div class="compat-how">怎样判断？<a href="selftest.html">点我跳转</a></div>
+      <div class="compat-warning">如果不确定（所有机型不确定的话都可以先自测）必须先自测，购买后无法使用不退款。</div>
+    </div>
     <div class="tier-list" id="tierList">
-      <div class="tier-item" data-price="26" onclick="selectTier(this)">
-    <div class="tier-left"><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>7天(一体)</div>
+  <div class="tier-item" data-price="14" onclick="selectTier(this)">
+    <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>3天(容器/一体)</div>
+    <div class="tier-right"><div class="tier-price">14 人民币</div></div>
+  </div>
+  <div class="tier-item" data-price="26" onclick="selectTier(this)">
+    <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>7天(容器/一体)</div>
     <div class="tier-right"><div class="tier-price">26 人民币</div></div>
   </div>
   <div class="tier-item" data-price="62" onclick="selectTier(this)">
-    <div class="tier-left"><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>30天(一体)</div>
+    <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>30天(容器/一体)</div>
     <div class="tier-right"><div class="tier-price">62 人民币</div></div>
   </div>
   <div class="tier-item" data-price="50" onclick="selectTier(this)">
-    <div class="tier-left"><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>永久(容器)</div>
+    <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>永久(容器)</div>
     <div class="tier-right"><div class="tier-price">50 人民币</div></div>
   </div>
-  <div class="tier-item" data-price="75" onclick="selectTier(this)">
-    <div class="tier-left"><div class="check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>永久(一体)</div>
+  <div class="tier-item selected" data-price="75" onclick="selectTier(this)">
+    <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.17.12-.33.12-.5-.0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>永久(一体)</div>
     <div class="tier-right"><div class="tier-price">75 人民币</div></div>
   </div>
 </div>
-<div class="order-total" id="order-total">总计: 0 人民币</div>
-
+<div class="order-total" id="order-total">总计: 75 人民币</div>
 <div class="pay-section-title">你打算如何支付？</div>
-<div class="section-desc" style="margin-bottom: 15px;">选择一个选项，账户详情就会显示出来。</div>
-
-<div class="pay-option">
-  <div class="pay-header" onclick="togglePay(this)">
-    <svg viewBox="0 0 24 24" fill="#00ff66"><path d="M8.5 4C4.91 4 2 6.91 2 10.5c0 2.23 1.18 4.18 2.97 5.32L4 18l2.6-1.23C7.45 17.55 8.6 18 10 18c.26 0 .52-.02.77-.05C10.28 16.99 10 15.9 10 14.75 10 10.47 13.47 7 17.75 7c.36 0 .72.03 1.07.08C18.12 5.3 15.53 4 12.5 4c-1.36 0-2.6.37-3.67.98L8.5 4zm-3 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM17.75 8C14.57 8 12 10.57 12 13.75c0 2.58 1.83 4.72 4.25 5.2L15 21l2.15-1.03c.2.03.4.03.6.03 3.18 0 5.75-2.57 5.75-5.75S20.93 8 17.75 8zm-2.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> 微信支付
-  </div>
-  <div class="pay-content">
-    <img src="wechat.png" alt="微信收款码">
-    <div style="color: #888; font-size: 12px; margin-top: 10px;">请扫码支付</div>
-  </div>
-</div>
-<div class="pay-option">
-  <div class="pay-header" onclick="togglePay(this)">
-    <svg viewBox="0 0 24 24" fill="#00ff66"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg> 支付宝
-  </div>
-  <div class="pay-content">
-    <img src="alipay.png" alt="支付宝收款码">
-    <div style="color: #888; font-size: 12px; margin-top: 10px;">请扫码支付</div>
-  </div>
-</div>
-    <!-- 处理时间提示 -->
-    <div style="background: #0a0a0a; border: 1px solid #00ff66; border-radius: 8px; padding: 15px; margin-top: 30px; margin-bottom: 20px; text-align: left;">
-      <div style="color: #00ff66; font-weight: bold; font-size: 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">⏳ 密钥处理时间:</div>
-      <div style="color: #ccc; font-size: 14px; line-height: 1.8; display: flex; flex-direction: column; gap: 4px;">
-        <div>周一 - 周四：<span style="color: #fff; font-weight: bold;">21:00 - 23:00</span></div>
-        <div>周五：<span style="color: #fff; font-weight: bold;">晚上 18:30 - 24:00</span></div>
-        <div>周六 - 周日：<span style="color: #fff; font-weight: bold;">10:30 - 24:00</span></div>
+    <div class="pay-option">
+      <div class="pay-header" onclick="togglePay(this)">
+        <svg viewBox="0 0 24 24" fill="#00ff66"><path d="M8.5 4C4.91 4 2 6.91 2 10.5c0 2.23 1.18 4.18 2.97 5.32L4 18l2.6-1.23C7.45 17.55 8.6 18 10 18c.26 0 .52-.02.77-.05C10.28 16.99 10 15.9 10 14.75 10 10.47 13.47 7 17.75 7c.36 0 .72.03 1.07.08C18.12 5.3 15.53 4 12.5 4c-1.36 0-2.6.37-3.67.98L8.5 4zm-3 3.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM17.75 8C14.57 8 12 10.57 12 13.75c0 2.58 1.83 4.72 4.25 5.2L15 21l2.15-1.03c.2.03.4.03.6.03 3.18 0 5.75-2.57 5.75-5.75S20.93 8 17.75 8zm-2.5 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg> 微信支付
       </div>
+      <div class="pay-content"><img src="wechat.png" alt="微信收款码"><div style="color: #888; font-size: 12px; margin-top: 10px;">请扫码支付</div></div>
+    </div>
+    <div class="pay-option">
+      <div class="pay-header" onclick="togglePay(this)">
+        <svg viewBox="0 0 24 24" fill="#00ff66"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg> 支付宝
+      </div>
+      <div class="pay-content"><img src="alipay.png" alt="支付宝收款码"><div style="color: #888; font-size: 12px; margin-top: 10px;">请扫码支付</div></div>
     </div>
 
-    <!-- 提交订单与截图区 -->
-    <div class="contact-box" style="background: #0a0a0a; border: 1px solid #00ff66; border-radius: 8px; padding: 20px; margin-bottom: 40px; text-align: center;">
-      <div style="color: #fff; font-size: 16px; font-weight: bold; margin-bottom: 15px;">💡 支付完成后，请带着截图联系我发货</div>
-      <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=jqw3jJd6BfJsWIg6vgBejZ6RntrmpzRM%2Br5BJB2qmn2IG8pRYS640t0AoaNjrHUZ&busi_data=eyJncm91cENvZGUiOiI5NzQ0NTQ2MTciLCJ0b2tlbiI6Ill6UzBmTlY0bUZ2ZTZodXNrQ0xJdFRMekN3U3QzRVdSYXdja3lmWE4wcTdSUmV1MWFNMjd6U1Irai92WlBvM1giLCJ1aW4iOiIzMjUxNjAyOTAzIn0%3D&data=lKRA8Yi5ls7n2_D37aQNVJmKLPAnboA2ovfFW_bC6F_S8QtPbvFyMGyRpUw9XVv0fGloUNgD1T6AasX5NwMWcw&svctype=4&tempid=h5_group_info" style="display: block; background: #00ff66; color: #000; text-decoration: none; padding: 15px; font-weight: bold; border-radius: 6px; margin-bottom: 10px; font-size: 15px;">➕ 点击加入🐧群 (974454617)</a>
-      <a href="https://t.me/Thoua0" style="display: block; background: #111; color: #fff; border: 1px solid #333; text-decoration: none; padding: 15px; font-weight: bold; border-radius: 6px; font-size: 15px;">✈️ 点击私聊 Telegram (@Thoua0)</a>
-      <div style="color: #888; font-size: 13px; margin-top: 15px; line-height: 1.6;">进群找到管理员Oua0或tg私聊后，直接发送：<br><span style="color: #fff;">1. 你购买的什么卡密</span><br><span style="color: #fff;">2. 支付成功的截图</span><br>管理员看到后会第一时间处理你的卡密！</div>
-    </div>
+    <section class="purchase-guide" aria-label="如何购买">
+      <div class="purchase-guide-head">
+        <div class="purchase-guide-title">如何购买？</div>
+        <div class="purchase-guide-subtitle">步骤一至四，只需几分钟。</div>
+      </div>
+      <div class="guide-timeline">
+        <article class="guide-step">
+          <div class="guide-number">01</div>
+          <div class="guide-panel">
+            <h3>选择你的钥匙</h3>
+            <p>打开“购买密钥”页面，选择天数，并将需要购买的密钥添加到购物车。</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-number">02</div>
+          <div class="guide-panel">
+            <h3>付款</h3>
+            <p>选择微信或者支付宝后，二维码会立即显示。请支付你要购买天数对应的价格。</p>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-number">03</div>
+          <div class="guide-panel">
+            <h3>截图你的收据</h3>
+            <p>支付后请截图付款收据，然后划到最下方找管理员并发送付款证明，并根据密钥处理时间等待。</p>
+            <div class="time-card">
+              <div class="time-title"><span>⏳</span> 密钥处理时间</div>
+              <div class="time-row"><span>周一 - 周四</span><span>21:00 - 23:00</span></div>
+              <div class="time-row"><span>周五</span><span>18:30 - 24:00</span></div>
+              <div class="time-row"><span>周六 - 周日</span><span>10:30 - 24:00</span></div>
+              <div class="time-warning">因为是人工审核，请耐心等待</div>
+            </div>
+          </div>
+        </article>
+        <article class="guide-step">
+          <div class="guide-number">04</div>
+          <div class="guide-panel">
+            <h3>卖家会查看你的收据</h3>
+            <p>无需任何操作，只需等待。一旦确认无误，就会在密钥处理时间内处理你的卡密。</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
+<div class="contact-box">
+      <div style="color: #fff; font-size: 15px; font-weight: bold; margin-bottom: 15px;">💡 付款后，请➕🐧群联系管理员Oua0发货或私聊tg✈️</div>
+      <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=jqw3jJd6BfJsWIg6vgBejZ6RntrmpzRM%2Br5BJB2qmn2IG8pRYS640t0AoaNjrHUZ&busi_data=eyJncm91cENvZGUiOiI5NzQ0NTQ2MTciLCJ0b2tlbiI6Ill6UzBmTlY0bUZ2ZTZodXNrQ0xJdFRMekN3U3QzRVdSYXdja3lmWE4wcTdSUmV1MWFNMjd6U1Irai92WlBvM1giLCJ1aW4iOiIzMjUxNjAyOTAzIn0%3D&data=lKRA8Yi5ls7n2_D37aQNVJmKLPAnboA2ovfFW_bC6F_S8QtPbvFyMGyRpUw9XVv0fGloUNgD1T6AasX5NwMWcw&svctype=4&tempid=h5_group_info" style="display: block; background: #00ff66; color: #000; text-decoration: none; padding: 12px; font-weight: bold; border-radius: 6px; margin-bottom: 10px;">➕ 加入🐧群</a>
+      <a href="https://t.me/Thoua0" style="display: block; background: #111; color: #fff; border: 1px solid #333; text-decoration: none; padding: 12px; font-weight: bold; border-radius: 6px;">✈️ 私聊 Telegram</a>
+    </div>
   </div>
   <nav class="bottom-nav">
-    <a href="index.html" class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页
-    </a>
-    <a href="info.html" class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息
-    </a>
-    <a href="shop.html" class="nav-btn-buy">
-      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买
-    </a>
+    <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页</a>
+    <a href="info.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息</a>
+    <a href="shop.html" class="nav-btn-buy"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买</a>
   </nav>
   <script>
     function selectTier(element) {
       const items = document.querySelectorAll('.tier-item');
-      items.forEach(item => item.classList.remove('selected'));
+      items.forEach(item => {
+        item.classList.remove('selected');
+        const icon = item.querySelector('.cart-icon');
+        if (icon) icon.classList.remove('is-loading', 'is-done');
+      });
       element.classList.add('selected');
-      const price = element.getAttribute('data-price');
-      document.getElementById('order-total').innerText = '总计: ' + price + ' 人民币';
+      const selectedIcon = element.querySelector('.cart-icon');
+      if (selectedIcon) {
+        selectedIcon.classList.add('is-loading');
+        window.clearTimeout(window.cartCheckTimer);
+        window.cartCheckTimer = window.setTimeout(() => {
+          selectedIcon.classList.remove('is-loading');
+          selectedIcon.classList.add('is-done');
+        }, 700);
+      }
+      document.getElementById('order-total').innerText = '总计: ' + element.getAttribute('data-price') + ' 人民币';
     }
     function togglePay(header) {
       const option = header.parentElement;
@@ -149,3 +575,9 @@
   </script>
 </body>
 </html>
+<script id="scroll-reveal-script">
+(()=>{const targets=[...document.querySelectorAll('.container > *, .feature-box')].filter(el=>!el.classList.contains('feature-content'));
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+targets.forEach((el,i)=>{el.classList.add('scroll-reveal');el.style.transitionDelay=(i%4)*75+'ms'});
+const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -35px 0px'});targets.forEach(el=>io.observe(el));})();
+</script>

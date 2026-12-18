@@ -1,91 +1,281 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>功能详情 - Oua0的商店</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>功能详情 - Oua0的商店</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background-color: #050505; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
-  .top-bar { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; }
-  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; }
-  .top-logo span { color: #00ff66; }
-  .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 100px; }
-  .section-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; text-align: center; }
-  .feature-box { border: 1px solid #00ff66; border-radius: 8px; margin-bottom: 15px; overflow: hidden; background: rgba(0, 255, 102, 0.05); }
-  .feature-header { padding: 15px 20px; display: flex; align-items: center; gap: 15px; cursor: pointer; font-size: 18px; font-weight: bold; color: #00ff66; }
-  .feature-header img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; }
-  .feature-content { display: none; padding: 0 20px 20px 20px; color: #ccc; font-size: 15px; line-height: 1.8; background: rgba(0,0,0,0.5); border-top: 1px dashed #222; }
-  .feature-box.active .feature-content { display: block; }
-  .feature-content ul { list-style: none; padding-top: 10px; }
-  .feature-content li { margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
-  .feature-content li::before { content: "•"; color: #00ff66; font-weight: bold; }
-  .bottom-nav { display: flex; justify-content: space-around; align-items: center; background-color: #050505; border-top: 1px solid #1a1a1a; padding: 10px 10px 20px 10px; position: fixed; bottom: 0; width: 100%; z-index: 100; }
-  .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 11px; gap: 4px; }
-  .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
-  .nav-item.active { color: #00ff66; }
-  .nav-btn-buy { background-color: #00ff66; color: #000; text-decoration: none; font-size: 13px; font-weight: bold; padding: 10px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
-  .nav-btn-buy svg { width: 20px; height: 20px; fill: #000; }
+*{box-sizing:border-box}html{background:#050505;scroll-behavior:smooth}body{margin:0;background:#050505;color:#f5f5f5;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;padding-bottom:110px}.top-bar{padding:22px 24px;border-bottom:1px solid #292929;font-size:22px;font-weight:800;letter-spacing:.04em}.top-logo span{color:#18d968}.container{width:min(100%,900px);margin:auto;padding:28px 22px 40px}.intro{font-size:15px;line-height:1.8;color:#aaa;margin:0 0 22px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.tab{appearance:none;border:1px solid #303030;background:#171717;color:#aaa;padding:15px 12px;font-size:16px;font-weight:750;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));transition:background .2s,color .2s,border-color .2s}.tab.active{background:#18d968;color:#041008;border-color:#18d968}.tab-panel[hidden]{display:none}.panel-heading{font-size:25px;line-height:1.25;margin:8px 0 18px;font-weight:800}.feature-card{background:#171717;border:1px solid #292929;margin:0 0 16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%);overflow:hidden}.feature-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;background:transparent;border:0;color:#f5f5f5;text-align:left;padding:20px 20px;font-size:19px;font-weight:750;cursor:pointer}.feature-toggle .left{display:flex;align-items:center;gap:14px}.feature-toggle img{width:42px;height:42px;object-fit:contain;border-radius:0;background:transparent;padding:0}.chevron{color:#18d968;font-size:22px;transition:transform .25s}.feature-card.open .chevron{transform:rotate(180deg)}.feature-content{display:none;border-top:1px solid #292929;padding:14px 20px 20px;color:#bdbdbd;font-size:15px;line-height:1.85}.feature-card.open .feature-content{display:block}.feature-content p{margin:0 0 9px}.feature-content p:last-child{margin-bottom:0}.feature-content p:before{content:'›';color:#18d968;font-weight:900;margin-right:10px}.bottom-nav{display:flex;justify-content:space-around;align-items:center;background:rgba(5,5,5,.97);border-top:1px solid #292929;padding:12px 12px max(18px,env(safe-area-inset-bottom));position:fixed;bottom:0;width:100%;z-index:100}.nav-item{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#777;font-size:12px;gap:4px}.nav-item svg{width:22px;height:22px;fill:currentColor}.nav-item.active,.nav-item:hover{color:#18d968}.nav-btn-buy{min-width:86px;padding:12px 18px;background:#18d968;color:#041008;text-decoration:none;font-size:13px;font-weight:bold;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}.nav-btn-buy svg{width:20px;height:20px;fill:#041008}.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}@media(min-width:700px){.container{padding-top:38px}.feature-toggle{padding:24px}.feature-content{padding:18px 24px 24px}}@media(max-width:420px){.container{padding:24px 18px 34px}.top-bar{padding:20px 22px}.feature-toggle{padding:17px 16px;font-size:18px}.feature-content{padding:13px 16px 18px}}
 </style>
-</head>
-<body>
-  <header class="top-bar">
-    <div class="top-logo"><span>⚡</span> Oua0 功能预览</div>
-  </header>
-  <div class="container">
-    <div class="section-title">你想要查看哪个作弊?</div>
-      <div class="feature-box">
-    <div class="feature-header" onclick="toggleFeature(this)">
-      <img src="czk_icon.png" alt="CZK"> CZK (SHADOW HOOK)
-    </div>
-    <div class="feature-content">
-      <ul>
-        <li>透视 (ESP)</li>
-        <li>自动瞄准 (Aimbot)</li>
-        <li>平滑自动瞄准</li>
-        <li>子弹追踪</li>
-        <li>解锁所有皮肤</li>
-        <li>击杀图标</li>
-        <li>击杀榜</li>
-        <li>击杀播报</li>
-        <li>无后坐力/无准星抖动 (No Flinch)</li>
-        <li>滑铲换弹</li>
-        <li>以及更多功能……</li>
-      </ul>
-    </div>
-  </div>
-  <div class="feature-box">
-    <div class="feature-header" onclick="toggleFeature(this)">
-      <img src="fker_icon.png" alt="FKER"> FKER
-    </div>
-    <div class="feature-content">
-      <ul>
-        <li>在线资源库更新</li>
-        <li>支持免 Root / 已 Root 设备</li>
-        <li>封禁时长仅 1 至 7 天</li>
-        <li>不会导致 10 年封禁</li>
-        <li>强力绕过检测</li>
-        <li>解锁所有功能</li>
-      </ul>
-    </div>
-  </div>
-</div>
-  <nav class="bottom-nav">
-    <a href="index.html" class="nav-item">
-      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页
-    </a>
-    <a href="info.html" class="nav-item active">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息
-    </a>
-    <a href="shop.html" class="nav-btn-buy">
-      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买
-    </a>
-  </nav>
-  <script>
-    function toggleFeature(header) {
-      const box = header.parentElement;
-      box.classList.toggle('active');
-    }
-  </script>
-</body>
-</html>
+<style id="final-polish">
+:root{--ink:#f5f7f6;--muted:#a5aca8;--green:#18d968;--green-dim:rgba(24,217,104,.12);--edge:rgba(255,255,255,.10);--panel:#171919;--panel-hi:#1c2020}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--green)!important;outline-offset:4px!important}
+.top-bar{position:relative;z-index:20;min-height:76px;display:flex;align-items:center}
+.top-logo{font-weight:800;line-height:1.2}
+.main-content,.container{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+.section-title,.panel-heading{letter-spacing:-.035em}
+.description,.section-desc,.intro{max-width:68ch}
+.swiper-container{box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.swiper-slide img{height:clamp(180px,45vw,340px)!important}
+.btn,.buy-btn,.nav-btn-buy,.tab,.feature-toggle{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.btn-primary,.buy-btn,.nav-btn-buy{background:var(--green)!important;color:#041008!important}
+.btn-primary:hover,.buy-btn:hover,.nav-btn-buy:hover{filter:brightness(1.06);box-shadow:0 8px 24px rgba(24,217,104,.18)}
+.btn:active,.buy-btn:active,.nav-btn-buy:active,.tab:active{transform:scale(.985)}
+.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item{box-shadow:0 10px 30px rgba(0,0,0,.16);transition:transform .24s ease,border-color .24s ease,background-color .24s ease}
+.feature-box{position:relative}
+.home-overview{margin-top:clamp(28px,6vw,52px)!important}
+.home-overview .section-title{font-size:clamp(25px,5vw,34px);margin-bottom:8px}
+.home-overview .feature-box{padding:clamp(18px,4vw,26px)!important;margin-bottom:14px!important}
+.trust-section{max-width:900px;margin:clamp(32px,7vw,64px) auto 30px!important;padding:0 clamp(18px,4vw,32px)}
+.trust-section h2{letter-spacing:-.04em}
+.trust-card{position:relative}
+.bottom-nav{padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+.nav-item{min-width:48px;min-height:48px;justify-content:center}
+.nav-item svg{width:22px;height:22px}
+.nav-btn-buy{min-height:60px;min-width:82px}
+/* Product selector and expandable information cards */
+.tabs{position:sticky;top:0;z-index:15;padding:10px 0;background:linear-gradient(#050505 78%,rgba(5,5,5,0));backdrop-filter:blur(8px);margin-bottom:20px}
+.tab{min-height:50px;letter-spacing:.02em}
+.tab:not(.active):hover{color:#fff;border-color:rgba(24,217,104,.45);background:#1d1f1f}
+.panel-heading{margin-top:12px}
+.feature-card{box-shadow:0 12px 28px rgba(0,0,0,.16);transition:border-color .24s ease,background .24s ease,transform .24s ease}
+.feature-card:hover{border-color:#3a4240}
+.feature-toggle{min-height:72px}
+.feature-toggle:hover{background:rgba(255,255,255,.018)}
+.feature-toggle .left{line-height:1.35}
+.feature-toggle img{flex:0 0 auto}
+.feature-toggle .chevron{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid rgba(24,217,104,.22);border-radius:50%;font-size:19px}
+.feature-card.open .feature-toggle .chevron{background:var(--green-dim)}
+.feature-content{padding-top:17px;padding-bottom:22px}
+.feature-content p{display:flex;align-items:flex-start;gap:8px}
+.feature-content p:before{content:'•';margin:0;color:var(--green);flex:0 0 auto}
+.reveal{will-change:opacity,transform}
+@media(min-width:760px){.main-content,.container{padding-top:36px!important}.home-overview,.trust-section{max-width:900px}.tabs{top:0}.feature-card{margin-bottom:18px}}
+@media(max-width:480px){.top-bar{min-height:68px}.main-content,.container{padding-left:18px!important;padding-right:18px!important}.nav-item{font-size:11px!important}.nav-btn-buy{min-width:76px!important;min-height:56px;padding:9px 12px!important}.tabs{gap:8px}.tab{padding:13px 8px;font-size:15px}.feature-toggle{gap:10px;padding:17px 15px}.feature-toggle .left{gap:11px}.feature-content{padding:13px 16px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item,.btn,.buy-btn,.nav-btn-buy,.tab,.feature-toggle{transition:none!important}}
+</style>
+
+
+<style id="bold-visual-refresh">
+:root{
+ --bg:#050606;--surface:#111514;--surface2:#171d1a;--line:rgba(255,255,255,.12);
+ --text:#f5f8f6;--muted:#a5b0aa;--green:#19df73;--green2:#09b95a;
+ --glow:rgba(25,223,115,.18)
+}
+html{background:var(--bg)!important;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -20%,rgba(25,223,115,.12),transparent 48%),var(--bg)!important;color:var(--text)!important}
+.top-bar{background:linear-gradient(180deg,rgba(17,21,19,.98),rgba(5,6,6,.96))!important;border-bottom:1px solid var(--line)!important;box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.top-logo{letter-spacing:.07em!important;text-shadow:0 0 24px rgba(25,223,115,.10)}
+.top-logo span,.title-logo span{color:var(--green)!important}
+.main-content,.container{max-width:980px!important}
+.title-section,.section-title,.panel-heading{letter-spacing:-.045em!important}
+.title-section h1,.section-title{font-weight:850!important}
+.description,.intro,.section-desc{color:#aeb8b2!important}
+.swiper-container{border:1px solid rgba(25,223,115,.25)!important;background:#0c100e!important;box-shadow:0 22px 70px rgba(0,0,0,.48),0 0 0 1px rgba(25,223,115,.035)!important}
+.swiper-slide img{filter:saturate(1.06) contrast(1.02)}
+.button-group{gap:13px!important}
+.btn,.buy-btn,.nav-btn-buy{font-weight:850!important;letter-spacing:.025em!important}
+.btn-primary,.buy-btn,.nav-btn-buy{background:linear-gradient(135deg,#26ed7d,#0fc765)!important;color:#031108!important;box-shadow:0 8px 26px rgba(25,223,115,.14)}
+.btn-primary:hover,.buy-btn:hover,.nav-btn-buy:hover{box-shadow:0 12px 34px rgba(25,223,115,.25)!important;transform:translateY(-2px)}
+.btn-secondary{background:linear-gradient(135deg,#171d1a,#0e1210)!important;border:1px solid rgba(255,255,255,.15)!important}
+.feature-box,.mod-card,.promo-item,.pay-option,.time-card,.contact-box,.tier-item,.feature-card{
+ background:linear-gradient(145deg,#171b19 0%,#101311 100%)!important;
+ border:1px solid rgba(255,255,255,.105)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+.feature-box:hover,.mod-card:hover,.pay-option:hover,.tier-item:hover{border-color:rgba(25,223,115,.32)!important;transform:translateY(-3px)}
+.home-overview{position:relative}
+.home-overview .section-title,.trust-section h2{font-size:clamp(28px,5.8vw,40px)!important}
+.home-overview .feature-box{position:relative;overflow:hidden}
+.home-overview .feature-box:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--green),transparent);opacity:.75}
+.trust-section{border-top:1px solid rgba(255,255,255,.10);padding-top:30px!important}
+.trust-section h2{margin-bottom:10px!important}
+.trust-card{padding:24px 28px!important;margin-bottom:14px!important;border-radius:0!important;position:relative;overflow:hidden}
+.trust-card:after{content:"";position:absolute;right:0;top:0;width:70px;height:70px;background:linear-gradient(135deg,transparent 49%,rgba(25,223,115,.045) 50%);pointer-events:none}
+.trust-card>div{font-size:25px!important;line-height:1.1!important;margin-bottom:12px!important}
+.trust-card h3{font-size:clamp(20px,4.5vw,24px)!important;line-height:1.35!important;margin-bottom:8px!important}
+.trust-card p{font-size:16px!important;line-height:1.65!important;color:#aeb8b2!important}
+.tabs{border-bottom:1px solid rgba(255,255,255,.08)!important}
+.tab{border-radius:2px!important;background:linear-gradient(145deg,#171b19,#0e1210)!important}
+.tab.active{background:linear-gradient(135deg,#26ed7d,#0fc765)!important;box-shadow:0 8px 24px rgba(25,223,115,.18)!important}
+.feature-card{margin-bottom:14px!important}
+.feature-toggle{min-height:66px!important}
+.feature-card.open{border-color:rgba(25,223,115,.38)!important;box-shadow:0 18px 42px rgba(0,0,0,.30),0 0 0 1px rgba(25,223,115,.04)!important}
+.feature-content{background:rgba(0,0,0,.14)!important}
+.bottom-nav{background:rgba(5,6,6,.94)!important;border-top:1px solid rgba(255,255,255,.13)!important;box-shadow:0 -12px 40px rgba(0,0,0,.28)!important;backdrop-filter:blur(18px)}
+.nav-item.active{color:var(--green)!important}
+.nav-btn-buy{border-radius:2px!important;min-height:60px!important}
+.price-value,.tier-price,.new-price{color:var(--green)!important}
+.pay-header,.pay-section-title{border-color:var(--line)!important}
+@media(max-width:480px){
+ .top-bar{padding:18px 20px!important}
+ .trust-card{padding:22px 24px!important}
+ .trust-card>div{margin-bottom:11px!important}
+ .trust-card h3{margin-bottom:7px!important}
+ .trust-card p{line-height:1.6!important}
+ .home-overview .feature-box{padding:22px 20px!important}
+ .bottom-nav{padding-top:9px!important}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
+
+<style id="liquid-glass-bottom-nav-fix">
+:root{--glass-green:#19df73;--glass-edge:rgba(255,255,255,.20)}
+html,body{min-height:100%;overflow-x:hidden;overscroll-behavior-y:auto}
+body{padding-bottom:0!important}
+.main-content,.container{padding-bottom:calc(190px + env(safe-area-inset-bottom, 0px))!important;scroll-margin-bottom:190px}
+.bottom-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;z-index:999!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;gap:8px!important;
+  padding:12px 14px calc(14px + env(safe-area-inset-bottom, 0px))!important;
+  background:linear-gradient(135deg,rgba(28,32,30,.76),rgba(7,10,9,.68) 55%,rgba(15,20,17,.78))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(185%)!important;backdrop-filter:blur(26px) saturate(185%)!important;
+  border-top:1px solid rgba(255,255,255,.19)!important;
+  box-shadow:0 -10px 36px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10)!important;
+  isolation:isolate;overflow:hidden;
+}
+.bottom-nav:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),rgba(25,223,115,.38),rgba(255,255,255,.24),transparent);pointer-events:none;z-index:-1}
+.bottom-nav:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% -40%,rgba(255,255,255,.10),transparent 68%);pointer-events:none;z-index:-1}
+.bottom-nav .nav-item{position:relative;z-index:1;min-height:52px;min-width:48px;justify-content:center;color:rgba(235,241,237,.58)!important;transition:color .2s ease,transform .2s ease;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.bottom-nav .nav-item.active,.bottom-nav .nav-item:hover{color:#35f28b!important}
+.bottom-nav .nav-item svg{filter:drop-shadow(0 1px 4px rgba(0,0,0,.3))}
+.bottom-nav .nav-btn-buy{position:relative;z-index:1;min-height:58px;min-width:82px;padding:10px 17px!important;border:1px solid rgba(255,255,255,.27)!important;border-radius:16px!important;clip-path:none!important;background:linear-gradient(145deg,#36f58b,#0ec966 70%,#0bb85a)!important;color:#031108!important;box-shadow:0 7px 24px rgba(15,220,105,.25),inset 0 1px 0 rgba(255,255,255,.38)!important}
+.bottom-nav .nav-btn-buy svg{fill:#031108!important}
+@media(max-width:480px){
+ .main-content,.container{padding-bottom:calc(205px + env(safe-area-inset-bottom, 0px))!important}
+ .bottom-nav{padding:10px 10px calc(12px + env(safe-area-inset-bottom, 0px))!important;gap:5px!important}
+ .bottom-nav .nav-item{min-width:44px;min-height:50px;font-size:11px!important}
+ .bottom-nav .nav-item svg{width:22px;height:22px}
+ .bottom-nav .nav-btn-buy{min-width:78px;min-height:56px;padding:9px 12px!important;border-radius:14px!important}
+}
+@media(prefers-reduced-transparency:reduce){.bottom-nav{background:rgba(8,12,10,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media(prefers-reduced-motion:reduce){.bottom-nav .nav-item{transition:none!important}}
+</style>
+
+<style id="floating-glass-nav-scroll-fix">
+
+/* Floating liquid-glass capsule navigation + safe scroll clearance */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+body {
+  display: block !important;
+  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.main-content, .container, .trust-section, .home-overview {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: calc(155px + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-margin-bottom: 170px;
+}
+.bottom-nav {
+  position: fixed !important;
+  left: 14px !important;
+  right: 14px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  width: auto !important;
+  max-width: 720px !important;
+  margin-inline: auto !important;
+  min-height: 76px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  gap: 8px !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg, rgba(28,34,34,.76), rgba(8,11,12,.78)) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  box-shadow: 0 10px 38px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  z-index: 9999 !important;
+  box-sizing: border-box !important;
+}
+.bottom-nav::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 18px auto !important;
+  height: 1px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent) !important;
+  pointer-events: none !important;
+}
+.bottom-nav .nav-item {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  gap: 4px !important;
+  padding: 5px 2px !important;
+  color: rgba(235,240,240,.62) !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.bottom-nav .nav-item.active,
+.bottom-nav .nav-item[aria-current="page"] {
+  color: #24e879 !important;
+  text-shadow: 0 0 16px rgba(24,217,104,.24) !important;
+}
+.bottom-nav .nav-item svg { width: 23px !important; height: 23px !important; }
+.bottom-nav .nav-btn-buy {
+  flex: 1.15 1 0 !important;
+  min-width: 0 !important;
+  min-height: 54px !important;
+  padding: 8px 10px !important;
+  border-radius: 20px !important;
+  clip-path: none !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  background: linear-gradient(135deg, #28ed80, #12c963) !important;
+  box-shadow: 0 4px 18px rgba(24,217,104,.22), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  color: #041008 !important;
+}
+@media (min-width: 768px) {
+  .bottom-nav { left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(720px, calc(100% - 40px)) !important; }
+}
+@media (max-width: 380px) {
+  .bottom-nav { left: 9px !important; right: 9px !important; gap: 4px !important; padding: 8px !important; min-height: 70px !important; border-radius: 24px !important; }
+  .bottom-nav .nav-item { font-size: 10px !important; }
+  .bottom-nav .nav-item svg { width: 21px !important; height: 21px !important; }
+  .bottom-nav .nav-btn-buy { min-height: 50px !important; border-radius: 17px !important; }
+}
+</style>
+</head><body>
+<header class="top-bar"><div class="top-logo"><span>⚡</span> Oua0 功能预览</div></header>
+<main class="container"><p class="intro reveal">选择你想查看的产品，点击功能分类即可展开详细内容。</p>
+<div class="tabs reveal" role="tablist" aria-label="选择产品"><button class="tab active" id="tab-czk" role="tab" aria-selected="true" aria-controls="panel-czk" data-panel="czk">CZK</button><button class="tab" id="tab-sacred" role="tab" aria-selected="false" aria-controls="panel-sacred" data-panel="sacred">Sacred</button><button class="tab" id="tab-ashesz" role="tab" aria-selected="false" aria-controls="panel-ashesz" data-panel="ashesz">ASHESZ</button></div>
+<section class="tab-panel" id="panel-czk" role="tabpanel" aria-labelledby="tab-czk"><h1 class="panel-heading reveal">CZK (SHADOW HOOK)</h1>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left"><img src="czk_icon.png" alt="">视觉与瞄准</span><span class="chevron">⌄</span></button><div class="feature-content"><p>透视 (ESP)</p><p>自动瞄准 (Aimbot)</p><p>平滑自动瞄准</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">战斗辅助</span><span class="chevron">⌄</span></button><div class="feature-content"><p>子弹追踪</p><p>无后坐力/无准星抖动 (No Flinch)</p><p>滑铲换弹</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">外观与击杀显示</span><span class="chevron">⌄</span></button><div class="feature-content"><p>解锁所有皮肤</p><p>击杀图标</p><p>击杀榜</p><p>击杀播报</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">更多功能</span><span class="chevron">⌄</span></button><div class="feature-content"><p>以及更多功能……</p></div></div></section>
+<section class="tab-panel" id="panel-sacred" role="tabpanel" aria-labelledby="tab-sacred" hidden><h1 class="panel-heading reveal">Sacred Modz</h1>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left"><img src="sacred_icon.png" alt="">设备与性能</span><span class="chevron">⌄</span></button><div class="feature-content"><p>流畅帧率 144-165fps</p><p>支持已 Root / 未 Root 设备</p><p>非虚拟机修改</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">安全与检测</span><span class="chevron">⌄</span></button><div class="feature-content"><p>锁定封号 3-7 天</p><p>直播防检测（隐藏 ESP）</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">枪械与角色外观</span><span class="chevron">⌄</span></button><div class="feature-content"><p>新增枪械与角色皮肤</p><p>神话级外观 (Mythic Cosmetics)</p><p>神话级配件</p><p>神话级满级皮肤</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">击杀显示</span><span class="chevron">⌄</span></button><div class="feature-content"><p>击杀图标</p><p>击杀播报</p><p>击杀面板</p></div></div></section>
+<section class="tab-panel" id="panel-ashesz" role="tabpanel" aria-labelledby="tab-ashesz" hidden><h1 class="panel-heading reveal">ASHESZ</h1>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left"><img src="ashesz_icon.png" alt="">设备与安全</span><span class="chevron">⌄</span></button><div class="feature-content"><p>无需虚拟机</p><p>自动开启绕过并在线加载库</p><p>可应对举报</p><p>支持未 Root 设备</p><p>支持已 Root 设备</p><p>无 10 年封号</p><p>无第三方封号</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">更新日志</span><span class="chevron">⌄</span></button><div class="feature-content"><p>修复崩溃问题</p><p>隐藏菜单</p><p>滑雪板加速</p><p>低、中、高端设备均流畅运行，不崩溃</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">透视 (ESP)</span><span class="chevron">⌄</span></button><div class="feature-content"><p>透视 (ESP)</p><p>射线位置</p><p>方框</p><p>血量、BR 标签、名称、透视警报</p><p>排除非玩家（K9、屠夫等）</p><p>穿墙（普通）</p><p>轮廓</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">瞄准与战斗</span><span class="chevron">⌄</span></button><div class="feature-content"><p>自动瞄准 (Aimbot)，支持所有枪械，可调节</p><p>无后坐力</p><p>命中框 / 高伤害，可调节</p><p>无需换弹</p><p>快速开镜</p><p>子弹追踪</p><p>自定义准星</p><p>快速切枪</p><p>无扩散</p><p>无过热</p></div></div>
+<div class="feature-card reveal"><button class="feature-toggle" aria-expanded="false"><span class="left">移动与其他</span><span class="chevron">⌄</span></button><div class="feature-content"><p>变速时间</p><p>飞行</p><p>流畅帧率</p><p>隐藏菜单</p><p>滑雪板加速，可调节</p><p>快速跳伞</p><p>高跳，可调节</p><p>加速，可调节</p><p>超级滑铲，可调节</p><p>超级游泳</p><p>跳过新手教程</p></div></div></section>
+</main>
+<nav class="bottom-nav">
+  <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg> 主页</a>
+  <a href="info.html" class="nav-item active"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg> 信息</a>
+  <a href="shop.html" class="nav-btn-buy"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> 购买</a>
+</nav>
+<script>
+const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.tab-panel')];
+function revealWithin(root){const els=[...root.querySelectorAll('.reveal')];els.forEach((el,i)=>{el.classList.remove('visible');el.style.transitionDelay=(i%4)*70+'ms'});if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(el=>el.classList.add('visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -25px 0px'});els.forEach(el=>io.observe(el))}
+tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active))});panels.forEach(p=>p.hidden=p.id!==`panel-${tab.dataset.panel}`);document.querySelectorAll('.feature-card.open').forEach(c=>{c.classList.remove('open');c.querySelector('.feature-toggle').setAttribute('aria-expanded','false')});revealWithin(document.querySelector(`#panel-${tab.dataset.panel}`))}));
+document.querySelectorAll('.feature-toggle').forEach(btn=>btn.addEventListener('click',()=>{const card=btn.closest('.feature-card'),open=card.classList.toggle('open');btn.setAttribute('aria-expanded',String(open))}));
+revealWithin(document.querySelector('#panel-czk'));revealWithin(document.querySelector('.container'));
+</script></body></html>
