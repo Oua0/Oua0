@@ -7,7 +7,7 @@
   function authHdr() { return isJwt ? { Authorization: "Bearer " + KEY } : {}; }
   var configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(BASE) && KEY.length > 40;
 
-  var anchor = document.querySelector(".contact-box");
+  var anchor = document.getElementById("order-anchor") || document.querySelector(".contact-box");
   if (!anchor) return;
 
   var css = document.createElement("style");
@@ -42,7 +42,7 @@
     '<div class="od-title">已付款？在这里提交订单</div>' +
     '<div class="od-sub">付款后填写联系方式并上传付款截图，提交后会得到订单号。</div>' +
     '<div class="od-sum" id="odSum"></div>' +
-    '<label class="od-label">你的联系方式（用于发货）</label>' +
+    '<label class="od-label">你的联系方式</label>' +
     '<div class="od-row"><select id="odType"><option>QQ</option><option>微信</option><option>Telegram</option><option>邮箱</option></select>' +
     '<input type="text" id="odContact" maxlength="100" placeholder="填写账号 / 号码" autocomplete="off"></div>' +
     '<label class="od-label">付款截图</label>' +
