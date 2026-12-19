@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>订单管理</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:#eee;font-family:"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin-bottom:16px}
+input,button,select{font:inherit;color:#fff;background:#0c0c0c;border:1px solid #333;padding:12px;border-radius:0;outline:none}
+input:focus{border-color:#18d968}
+button{cursor:pointer;background:#18d968;color:#04100a;border:0;font-weight:bold}
+button.ghost{background:none;color:#ccc;border:1px solid #333;font-weight:normal}
+#login{max-width:360px;margin:12vh auto 0;display:flex;flex-direction:column;gap:10px}
+#err{color:#ff6b6b;font-size:13px;min-height:18px}
+.bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.bar input{flex:1;min-width:150px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;background:none;border:1px solid #333;color:#bbb;font-weight:normal;padding:10px}
+.tabs button.on{border-color:#18d968;color:#18d968}
+.card{background:#171717;border:1px solid #292929;padding:14px;margin-bottom:12px}
+.card.done{opacity:.6}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.no{font-family:monospace;font-size:17px;font-weight:bold;color:#18d968}
+.time{font-size:12px;color:#888}
+.line{font-size:14px;line-height:1.7;word-break:break-all}
+.line b{color:#fff}
+.price{color:#ffcc00;font-weight:bold}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts button{flex:1;padding:10px;font-size:14px}
+.shot{display:block;margin-top:10px;max-width:100%;max-height:300px;border:1px solid #333;cursor:zoom-in}
+.empty{color:#777;text-align:center;padding:40px 0}
+#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;align-items:center;justify-content:center;padding:10px}
+#zoom img{max-width:100%;max-height:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login">
+    <h1>订单管理登录</h1>
+    <input id="em" type="email" placeholder="管理员邮箱" autocomplete="username">
+    <input id="pw" type="password" placeholder="密码" autocomplete="current-password">
+    <button id="go">登录</button>
+    <div id="err"></div>
+  </div>
+  <div id="main" style="display:none">
+    <div class="top"><h1>订单管理 <span id="cnt" class="time"></span></h1><button class="ghost" id="out">退出</button></div>
+    <div class="tabs"><button id="tNew" class="on">待发货</button><button id="tDone">已发货</button><button id="tAll">全部</button></div>
+    <div class="bar"><input id="q" placeholder="搜索订单号 / 联系方式 / 商品"><button id="rf">刷新</button></div>
+    <div id="list"></div>
+  </div>
+</div>
+<div id="zoom"><img alt=""></div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var cfg=window.SHOP_CONFIG||{}, BASE=(cfg.SUPABASE_URL||"").replace(/\/+$/,""), KEY=cfg.SUPABASE_ANON_KEY||"";
+  var $=function(i){return document.getElementById(i)};
+  var token=null, orders=[], filter="new", shots={};
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function hdr(){var h={apikey:KEY,"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;else if(KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+KEY;return h}
+
+  try{token=sessionStorage.getItem("shop_tok")}catch(e){}
+  if(token) enter();
+
+  $("go").onclick=function(){
+    $("err").textContent="";
+    fetch(BASE+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+    .then(function(x){
+      if(!x.ok||!x.j.access_token){$("err").textContent="登录失败：邮箱或密码不对";return}
+      token=x.j.access_token; try{sessionStorage.setItem("shop_tok",token)}catch(e){}
+      enter();
+    }).catch(function(){$("err").textContent="网络错误或尚未配置 config.js"});
+  };
+  $("pw").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+  $("out").onclick=logout;
+  function logout(){token=null;try{sessionStorage.removeItem("shop_tok")}catch(e){} location.reload()}
+
+  function enter(){$("login").style.display="none";$("main").style.display="block";load()}
+  function load(){
+    fetch(BASE+"/rest/v1/orders?select=*&order=created_at.desc&limit=500",{headers:hdr()})
+    .then(function(r){ if(r.status===401){logout();throw 0} return r.json() })
+    .then(function(j){ if(!Array.isArray(j)){$("list").innerHTML='<div class="empty">读取失败（确认登录邮箱与 SQL 里设置的一致）</div>';return}
+      orders=j; render(); })
+    .catch(function(){});
+  }
+  function fmt(t){var d=new Date(t);return d.toLocaleString("zh-CN",{hour12:false})}
+  function render(){
+    var q=$("q").value.trim().toLowerCase();
+    var rows=orders.filter(function(o){
+      if(filter==="new"&&o.status!=="new")return false;
+      if(filter==="done"&&o.status!=="done")return false;
+      if(!q)return true;
+      return (o.order_no+" "+o.contact+" "+o.product+" "+o.plan).toLowerCase().indexOf(q)>-1;
+    });
+    $("cnt").textContent="待发货 "+orders.filter(function(o){return o.status==="new"}).length+" 单";
+    if(!rows.length){$("list").innerHTML='<div class="empty">没有订单</div>';return}
+    $("list").innerHTML=rows.map(function(o){
+      return '<div class="card '+(o.status==="done"?"done":"")+'" data-id="'+esc(o.id)+'">'+
+        '<div class="top"><span class="no">'+esc(o.order_no)+'</span><span class="time">'+esc(fmt(o.created_at))+'</span></div>'+
+        '<div class="line"><b>'+esc(o.product)+'</b> · '+esc(o.plan)+' · <span class="price">'+esc(o.price)+' 元</span></div>'+
+        '<div class="line">'+esc(o.contact_type)+'：<b>'+esc(o.contact)+'</b></div>'+
+        '<img class="shot" alt="付款截图" data-path="'+esc(o.receipt_path)+'">'+
+        '<div class="acts"><button class="ghost" data-act="copy">复制联系方式</button>'+
+        '<button data-act="toggle">'+(o.status==="done"?"改回待发货":"标记已发货")+'</button></div></div>';
+    }).join("");
+    Array.prototype.forEach.call($("list").querySelectorAll("img.shot"),loadShot);
+  }
+  function loadShot(img){
+    var p=img.getAttribute("data-path");
+    if(shots[p]){img.src=shots[p];return}
+    fetch(BASE+"/storage/v1/object/sign/receipts/"+p,{method:"POST",headers:hdr(),body:JSON.stringify({expiresIn:3600})})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j&&j.signedURL){var u=BASE+"/storage/v1"+j.signedURL;shots[p]=u;img.src=u}
+      else img.alt="截图读取失败";
+    }).catch(function(){img.alt="截图读取失败"});
+  }
+  $("list").addEventListener("click",function(e){
+    var t=e.target, card=t.closest(".card"); if(!card)return;
+    var o=orders.filter(function(x){return x.id===card.getAttribute("data-id")})[0]; if(!o)return;
+    if(t.classList.contains("shot")&&t.src){$("zoom").querySelector("img").src=t.src;$("zoom").style.display="flex";return}
+    var act=t.getAttribute("data-act");
+    if(act==="copy"){
+      var txt=o.contact; if(navigator.clipboard)navigator.clipboard.writeText(txt); t.textContent="已复制"; setTimeout(function(){t.textContent="复制联系方式"},1200);
+    }
+    if(act==="toggle"){
+      var ns=o.status==="done"?"new":"done"; t.disabled=true;
+      fetch(BASE+"/rest/v1/orders?id=eq."+encodeURIComponent(o.id),{method:"PATCH",headers:Object.assign({Prefer:"return=minimal"},hdr()),body:JSON.stringify({status:ns})})
+      .then(function(r){ if(r.ok){o.status=ns;render()} else {t.disabled=false;alert("操作失败")} });
+    }
+  });
+  $("zoom").onclick=function(){this.style.display="none"};
+  $("q").addEventListener("input",render);
+  $("rf").onclick=load;
+  [["tNew","new"],["tDone","done"],["tAll","all"]].forEach(function(p){
+    $(p[0]).onclick=function(){filter=p[1];["tNew","tDone","tAll"].forEach(function(i){$(i).classList.remove("on")});this.classList.add("on");render()};
+  });
+})();
+</script>
+</body>
+</html>

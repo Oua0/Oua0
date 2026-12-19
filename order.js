@@ -1,0 +1,180 @@
+/* 付款后提交订单：联系方式 + 付款截图 -> 生成订单号 */
+(function () {
+  var cfg = window.SHOP_CONFIG || {};
+  var BASE = (cfg.SUPABASE_URL || "").replace(/\/+$/, "");
+  var KEY = cfg.SUPABASE_ANON_KEY || "";
+  var isJwt = KEY.indexOf("eyJ") === 0;
+  function authHdr() { return isJwt ? { Authorization: "Bearer " + KEY } : {}; }
+  var configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(BASE) && KEY.length > 40;
+
+  var anchor = document.querySelector(".contact-box");
+  if (!anchor) return;
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".od-wrap{margin:28px 0;padding:20px;background:#171717;border:1px solid #292929;color:#eee;text-align:left}" +
+    ".od-title{font-size:18px;font-weight:bold;margin-bottom:6px}" +
+    ".od-sub{font-size:13px;color:#999;line-height:1.6;margin-bottom:16px}" +
+    ".od-sum{padding:12px 14px;background:#101010;border:1px solid #292929;font-size:14px;margin-bottom:14px;line-height:1.6}" +
+    ".od-sum b{color:var(--accent,#18d968)}" +
+    ".od-label{display:block;font-size:13px;color:#bbb;margin:14px 0 6px}" +
+    ".od-row{display:flex;gap:8px}" +
+    ".od-wrap select,.od-wrap input[type=text]{background:#0c0c0c;color:#fff;border:1px solid #333;padding:12px;font-size:15px;border-radius:0;outline:none;min-width:0}" +
+    ".od-wrap select{flex:0 0 112px}.od-wrap input[type=text]{flex:1;width:100%}" +
+    ".od-wrap select:focus,.od-wrap input[type=text]:focus{border-color:var(--accent,#18d968)}" +
+    ".od-file{display:block;width:100%;padding:16px;border:1px dashed #444;background:#0c0c0c;color:#bbb;font-size:14px;text-align:center;cursor:pointer}" +
+    ".od-file input{display:none}" +
+    ".od-prev{display:none;max-width:100%;max-height:260px;margin:10px auto 0;border:1px solid #333}" +
+    ".od-btn{display:block;width:100%;margin-top:18px;padding:14px;border:0;background:var(--accent,#18d968);color:#04100a;font-size:16px;font-weight:bold;cursor:pointer}" +
+    ".od-btn[disabled]{opacity:.55;cursor:default}" +
+    ".od-err{display:none;margin-top:12px;color:#ff6b6b;font-size:13px;line-height:1.5}" +
+    ".od-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}" +
+    ".od-ok{display:none;text-align:center}" +
+    ".od-no{font-family:'Share Tech Mono',monospace,monospace;font-size:26px;font-weight:bold;color:var(--accent,#18d968);letter-spacing:.06em;margin:14px 0;word-break:break-all}" +
+    ".od-copy{display:inline-block;padding:10px 22px;border:1px solid var(--accent,#18d968);background:none;color:var(--accent,#18d968);font-size:14px;cursor:pointer}" +
+    ".od-tip{font-size:13px;color:#aaa;line-height:1.7;margin-top:14px}";
+  document.head.appendChild(css);
+
+  var wrap = document.createElement("section");
+  wrap.className = "od-wrap";
+  wrap.innerHTML =
+    '<div id="odForm">' +
+    '<div class="od-title">已付款？在这里提交订单</div>' +
+    '<div class="od-sub">付款后填写联系方式并上传付款截图，提交后会得到订单号。</div>' +
+    '<div class="od-sum" id="odSum"></div>' +
+    '<label class="od-label">你的联系方式（用于发货）</label>' +
+    '<div class="od-row"><select id="odType"><option>QQ</option><option>微信</option><option>Telegram</option><option>邮箱</option></select>' +
+    '<input type="text" id="odContact" maxlength="100" placeholder="填写账号 / 号码" autocomplete="off"></div>' +
+    '<label class="od-label">付款截图</label>' +
+    '<label class="od-file"><span id="odFileTxt">点击选择截图（JPG / PNG）</span><input type="file" id="odFile" accept="image/*"></label>' +
+    '<img class="od-prev" id="odPrev" alt="截图预览">' +
+    '<input class="od-hp" type="text" id="odHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<div class="od-err" id="odErr"></div>' +
+    '<button class="od-btn" id="odBtn" type="button">提交订单</button>' +
+    '</div>' +
+    '<div class="od-ok" id="odOk">' +
+    '<div class="od-title">订单已提交</div>' +
+    '<div class="od-sub">你的订单号</div>' +
+    '<div class="od-no" id="odNo"></div>' +
+    '<button class="od-copy" id="odCopy" type="button">复制订单号</button>' +
+    '<div class="od-tip">请截图或复制保存订单号，联系管理员时报上这个号。<br>管理员核对收款后会按处理时间联系你发货，请耐心等待。</div>' +
+    '</div>';
+  anchor.parentNode.insertBefore(wrap, anchor);
+
+  var $ = function (id) { return document.getElementById(id); };
+  var product = (document.title.split(" - ")[0] || "").replace(/\s*购买(界面)?\s*$/, "").trim() || "商品";
+
+  function currentTier() {
+    var el = document.querySelector(".tier-item.selected");
+    if (!el) return null;
+    var left = el.querySelector(".tier-left");
+    return {
+      plan: (left ? left.textContent : el.textContent).replace(/\s+/g, " ").trim(),
+      price: Number(el.getAttribute("data-price"))
+    };
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function renderSum() {
+    var t = currentTier();
+    $("odSum").innerHTML = t
+      ? "商品：<b>" + esc(product) + "</b><br>规格：<b>" + esc(t.plan) + "</b><br>金额：<b>" + t.price + " 人民币</b>（以上方当前选中为准）"
+      : "请先在上方选择商品规格";
+  }
+  renderSum();
+  var list = document.getElementById("tierList");
+  if (list) list.addEventListener("click", function () { setTimeout(renderSum, 0); });
+
+  function showErr(m) { var e = $("odErr"); e.textContent = m; e.style.display = m ? "block" : "none"; }
+
+  var file = null;
+  $("odFile").addEventListener("change", function () {
+    file = this.files && this.files[0] || null;
+    var prev = $("odPrev");
+    if (!file) { prev.style.display = "none"; $("odFileTxt").textContent = "点击选择截图（JPG / PNG）"; return; }
+    $("odFileTxt").textContent = "已选择：" + file.name + "（点击更换）";
+    prev.src = URL.createObjectURL(file);
+    prev.style.display = "block";
+    showErr("");
+  });
+
+  function compress(f) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        var max = 1600, w = img.naturalWidth, h = img.naturalHeight, r = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement("canvas");
+        c.width = Math.round(w * r); c.height = Math.round(h * r);
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error("img")); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("img")); };
+      img.src = url;
+    });
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+    return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
+  }
+
+  var busy = false;
+  $("odBtn").addEventListener("click", function () {
+    if (busy) return;
+    showErr("");
+    if (!configured) { showErr("订单功能尚未配置完成，请直接联系管理员。"); return; }
+    if ($("odHp").value) return; // 机器人
+    var t = currentTier();
+    if (!t || !(t.price > 0)) { showErr("请先在上方选择商品规格。"); return; }
+    var contact = $("odContact").value.trim();
+    if (contact.length < 2) { showErr("请填写联系方式。"); return; }
+    if (!file) { showErr("请上传付款截图。"); return; }
+    if (file.size > 20 * 1024 * 1024) { showErr("图片太大，请换一张（20MB 以内）。"); return; }
+
+    busy = true; var btn = $("odBtn"); btn.disabled = true; btn.textContent = "提交中…";
+    var path = uuid() + ".jpg";
+    var H = Object.assign({ apikey: KEY }, authHdr());
+
+    compress(file).then(function (blob) {
+      return fetch(BASE + "/storage/v1/object/receipts/" + path, {
+        method: "POST",
+        headers: Object.assign({ apikey: KEY, "Content-Type": "image/jpeg", "x-upsert": "false" }, authHdr()),
+        body: blob
+      });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("upload");
+      return fetch(BASE + "/rest/v1/rpc/submit_order", {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, H),
+        body: JSON.stringify({
+          p_product: product, p_plan: t.plan, p_price: t.price,
+          p_contact_type: $("odType").value, p_contact: contact, p_receipt_path: path
+        })
+      });
+    }).then(function (r) {
+      if (!r.ok) throw new Error("order");
+      return r.json();
+    }).then(function (no) {
+      $("odNo").textContent = no;
+      $("odForm").style.display = "none";
+      $("odOk").style.display = "block";
+      wrap.scrollIntoView({ behavior: "smooth", block: "center" });
+    }).catch(function (e) {
+      showErr(e && e.message === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" : "提交失败，请检查网络后重试；如反复失败请直接联系管理员。");
+      btn.disabled = false; btn.textContent = "提交订单"; busy = false;
+    });
+  });
+
+  $("odCopy").addEventListener("click", function () {
+    var no = $("odNo").textContent, b = this;
+    function done() { b.textContent = "已复制"; setTimeout(function () { b.textContent = "复制订单号"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(no).then(done, fallback); else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = no; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { } document.body.removeChild(ta);
+    }
+  });
+})();
