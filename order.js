@@ -148,6 +148,17 @@
   }
   function resetTs() { tsToken = ""; try { turnstile.reset(tsId); } catch (e) { } }
 
+  // Chrome on Android may provide a model through User-Agent Client Hints.
+  // This is best effort only: browsers may omit or spoof it, and the UA does not contain the phone brand.
+  var deviceInfoPromise = (function () {
+    var fallback = "设备型号：浏览器未提供；浏览器：" + (navigator.userAgent || "未知");
+    if (!navigator.userAgentData || !navigator.userAgentData.getHighEntropyValues) return Promise.resolve(fallback);
+    return navigator.userAgentData.getHighEntropyValues(["model", "platform"]).then(function (v) {
+      var model = String(v.model || "").trim();
+      return "设备型号：" + (model || "浏览器未提供") + "；浏览器：" + (navigator.userAgent || "未知");
+    }).catch(function () { return fallback; });
+  })();
+
   var busy = false;
   $("odBtn").addEventListener("click", function () {
     if (busy) return;
@@ -164,14 +175,15 @@
 
     busy = true; var btn = $("odBtn"); btn.disabled = true; btn.textContent = "提交中…";
 
-    compress(file).then(function (blob) {
+    Promise.all([compress(file), deviceInfoPromise]).then(function (parts) {
+      var blob = parts[0], deviceInfo = parts[1];
       var fd = new FormData();
       fd.append("token", tsToken);
       fd.append("product", product);
       fd.append("items", JSON.stringify([{plan: t.plan, quantity: 1}]));
       fd.append("price", String(t.price));
       fd.append("device_id", deviceId);
-      fd.append("device_info", (navigator.userAgent || "未知设备").slice(0, 200));
+      fd.append("device_info", deviceInfo.slice(0, 200));
       fd.append("contact_type", $("odType").value);
       fd.append("contact", contact);
       fd.append("receipt", blob, "receipt.jpg");
