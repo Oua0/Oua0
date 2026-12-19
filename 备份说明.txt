@@ -1,0 +1,7 @@
+本包是截至本次对话已整理的网站文件备份；原项目全站文件在 scrollfix/。
+当前购买页：单规格选择、10分钟限单、设备拉黑和设备型号尝试读取；保留订单后台删除功能。
+新版 Edge Function：supabase/functions/submit-order/index.ts（含分辨数据库错误的诊断标记）。
+以前下载的旧函数原文：原版submit-order-index.ts，仅备份，勿当新版部署。
+数据库变更脚本：supabase-buyer-controls.sql、supabase-delete-order.sql；当前使用的是原始方案。
+网页 JS 版本为最近的“尝试读取型号”版；线上实际数据库权限、函数代码与运行结果未由本地备份验证。
+若页面提示 blocked_devices_query (HTTP 503)，可在 Supabase SQL Editor 检查 service_role 对相关表的 SELECT 权限；不要把压缩包直接作为函数代码上传。

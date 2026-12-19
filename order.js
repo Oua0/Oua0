@@ -60,7 +60,7 @@
     '<div class="od-sub">你的订单号</div>' +
     '<div class="od-no" id="odNo"></div>' +
     '<button class="od-copy" id="odCopy" type="button">复制订单号</button>' +
-    '<div class="od-tip">请截图或复制保存订单号，联系管理员时报上这个号。<br>管理员核对收款后会按处理时间联系你发货，请耐心等待。<br><a id="odQ" href="query.html" style="color:var(--accent,#18d968)">查询订单状态 →</a></div>' +
+    '<div class="od-tip">请截图或复制保存订单号，联系管理员时报上这个号。<br>管理员核对收款后会按处理时间联系你发货，请耐心等待。<br>发货后会自动发邮件提醒：建议选QQ发货后会发到你的QQ邮箱，请保持QQ邮箱提醒开启。<br><a id="odQ" href="query.html" style="color:var(--accent,#18d968)">查询订单状态 →</a></div>' +
     '</div>';
   anchor.parentNode.insertBefore(wrap, anchor);
 
