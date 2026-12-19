@@ -5,7 +5,8 @@
   var KEY = cfg.SUPABASE_ANON_KEY || "";
   var isJwt = KEY.indexOf("eyJ") === 0;
   function authHdr() { return isJwt ? { Authorization: "Bearer " + KEY } : {}; }
-  var configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(BASE) && KEY.length > 40;
+  var SITEKEY = cfg.TURNSTILE_SITEKEY || "";
+  var configured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(BASE) && KEY.length > 40 && !!SITEKEY;
 
   var anchor = document.getElementById("order-anchor") || document.querySelector(".contact-box");
   if (!anchor) return;
@@ -49,6 +50,7 @@
     '<label class="od-file"><span id="odFileTxt">点击选择截图（JPG / PNG）</span><input type="file" id="odFile" accept="image/*"></label>' +
     '<img class="od-prev" id="odPrev" alt="截图预览">' +
     '<input class="od-hp" type="text" id="odHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+    '<div id="odTs" style="margin-top:16px"></div>' +
     '<div class="od-err" id="odErr"></div>' +
     '<button class="od-btn" id="odBtn" type="button">提交订单</button>' +
     '<div class="od-tip" style="text-align:center">已经提交过？<a href="query.html" style="color:var(--accent,#18d968)">查询订单</a></div>' +
@@ -122,6 +124,26 @@
     return h.slice(0, 8) + "-" + h.slice(8, 12) + "-" + h.slice(12, 16) + "-" + h.slice(16, 20) + "-" + h.slice(20);
   }
 
+  /* Cloudflare Turnstile 人机验证 */
+  var tsId = null, tsToken = "";
+  if (SITEKEY) {
+    var ts = document.createElement("script");
+    ts.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    ts.async = true; ts.defer = true;
+    ts.onload = function () {
+      try {
+        tsId = turnstile.render("#odTs", {
+          sitekey: SITEKEY, theme: "dark",
+          callback: function (t) { tsToken = t; },
+          "expired-callback": function () { tsToken = ""; },
+          "error-callback": function () { tsToken = ""; }
+        });
+      } catch (e) { }
+    };
+    document.head.appendChild(ts);
+  }
+  function resetTs() { tsToken = ""; try { turnstile.reset(tsId); } catch (e) { } }
+
   var busy = false;
   $("odBtn").addEventListener("click", function () {
     if (busy) return;
@@ -134,30 +156,29 @@
     if (contact.length < 2) { showErr("请填写联系方式。"); return; }
     if (!file) { showErr("请上传付款截图。"); return; }
     if (file.size > 20 * 1024 * 1024) { showErr("图片太大，请换一张（20MB 以内）。"); return; }
+    if (!tsToken) { showErr("请先完成上方的人机验证。"); return; }
 
     busy = true; var btn = $("odBtn"); btn.disabled = true; btn.textContent = "提交中…";
-    var path = uuid() + ".jpg";
-    var H = Object.assign({ apikey: KEY }, authHdr());
 
     compress(file).then(function (blob) {
-      return fetch(BASE + "/storage/v1/object/receipts/" + path, {
+      var fd = new FormData();
+      fd.append("token", tsToken);
+      fd.append("product", product);
+      fd.append("plan", t.plan);
+      fd.append("price", String(t.price));
+      fd.append("contact_type", $("odType").value);
+      fd.append("contact", contact);
+      fd.append("receipt", blob, "receipt.jpg");
+      return fetch(BASE + "/functions/v1/submit-order", {
         method: "POST",
-        headers: Object.assign({ apikey: KEY, "Content-Type": "image/jpeg", "x-upsert": "false" }, authHdr()),
-        body: blob
+        headers: Object.assign({ apikey: KEY }, authHdr()),
+        body: fd
       });
     }).then(function (r) {
-      if (!r.ok) throw new Error("upload");
-      return fetch(BASE + "/rest/v1/rpc/submit_order", {
-        method: "POST",
-        headers: Object.assign({ "Content-Type": "application/json" }, H),
-        body: JSON.stringify({
-          p_product: product, p_plan: t.plan, p_price: t.price,
-          p_contact_type: $("odType").value, p_contact: contact, p_receipt_path: path
-        })
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || !j.order_no) throw new Error(j.error || "order");
+        return j.order_no;
       });
-    }).then(function (r) {
-      if (!r.ok) throw new Error("order");
-      return r.json();
     }).then(function (no) {
       $("odNo").textContent = no;
       $("odQ").href = "query.html?no=" + encodeURIComponent(no);
@@ -165,7 +186,14 @@
       $("odOk").style.display = "block";
       wrap.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function (e) {
-      showErr(e && e.message === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" : "提交失败，请检查网络后重试；如反复失败请直接联系管理员。");
+      var m = e && e.message;
+      showErr(
+        m === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" :
+        m === "captcha" ? "人机验证失败或已过期，请重新验证后再提交。" :
+        m === "busy" ? "当前订单较多，请几分钟后再试。" :
+        "提交失败，请检查网络后重试；如反复失败请直接联系管理员。"
+      );
+      resetTs();
       btn.disabled = false; btn.textContent = "提交订单"; busy = false;
     });
   });
