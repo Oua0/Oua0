@@ -28,6 +28,7 @@
     ".od-prev{display:none;max-width:100%;max-height:260px;margin:10px auto 0;border:1px solid #333}" +
     ".od-btn{display:block;width:100%;margin-top:18px;padding:14px;border:0;background:var(--accent,#18d968);color:#04100a;font-size:16px;font-weight:bold;cursor:pointer}" +
     ".od-btn[disabled]{opacity:.55;cursor:default}" +
+    ".od-qty{display:inline-flex;align-items:center;gap:5px;margin-left:12px;font-size:13px;color:#ddd}.od-qty input{width:58px!important;flex:none!important;padding:5px!important;background:#111;color:#fff;border:1px solid #555}.tier-item{cursor:pointer}" +
     ".od-err{display:none;margin-top:12px;color:#ff6b6b;font-size:13px;line-height:1.5}" +
     ".od-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}" +
     ".od-ok{display:none;text-align:center}" +
@@ -41,7 +42,7 @@
   wrap.innerHTML =
     '<div id="odForm">' +
     '<div class="od-title">已付款？在这里提交订单</div>' +
-    '<div class="od-sub">付款后填写联系方式并上传付款截图，提交后会得到订单号。</div>' +
+    '<div class="od-sub">可同时选择多种卡密规格并设置数量，按合计金额付款后上传一张截图；10 分钟内限提交一次订单。</div>' +
     '<div class="od-sum" id="odSum"></div>' +
     '<label class="od-label">你的联系方式</label>' +
     '<div class="od-row"><select id="odType"><option>QQ</option><option>微信</option><option>Telegram</option><option>邮箱</option></select>' +
@@ -67,25 +68,46 @@
   var $ = function (id) { return document.getElementById(id); };
   var product = (document.title.split(" - ")[0] || "").replace(/\s*购买(界面)?\s*$/, "").trim() || "商品";
 
-  function currentTier() {
-    var el = document.querySelector(".tier-item.selected");
-    if (!el) return null;
-    var left = el.querySelector(".tier-left");
-    return {
-      plan: (left ? left.textContent : el.textContent).replace(/\s+/g, " ").trim(),
-      price: Number(el.getAttribute("data-price"))
-    };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '\"': "&quot;", "'": "&#39;" }[c]; }); }
+  var tiers = Array.prototype.slice.call(document.querySelectorAll("#tierList .tier-item[data-price]"));
+  tiers.forEach(function (el) {
+    var q = document.createElement("label"); q.className="od-qty"; q.textContent="数量 ";
+    var input=document.createElement("input");input.type="number";input.min="1";input.max="20";input.value="1";input.setAttribute("aria-label","购买数量");
+    input.addEventListener("click",function(e){e.stopPropagation()});
+    input.addEventListener("input",renderSum);
+    q.appendChild(input);el.appendChild(q);
+  });
+  window.selectTier = function (el) {
+    el.classList.toggle("selected");
+    renderSum();
+  };
+  function selection() {
+    var items=[], total=0, count=0, valid=true;
+    tiers.forEach(function(el){
+      if(!el.classList.contains("selected"))return;
+      var n=Number(el.querySelector(".od-qty input").value);
+      if(!Number.isInteger(n)||n<1||n>20){valid=false;return}
+      var left=el.querySelector(".tier-left");
+      var plan=(left?left.textContent:el.textContent).replace(/\s+/g," ").trim();
+      var price=Number(el.getAttribute("data-price"));
+      items.push({plan:plan,quantity:n});total+=price*n;count+=n;
+    });
+    return {items:items,total:total,count:count,valid:valid&&count<=20};
   }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function renderSum() {
-    var t = currentTier();
-    $("odSum").innerHTML = t
-      ? "商品：<b>" + esc(product) + "</b><br>规格：<b>" + esc(t.plan) + "</b><br>金额：<b>" + t.price + " 人民币</b>（以上方当前选中为准）"
-      : "请先在上方选择商品规格";
+    var t=selection(), sum=document.getElementById("order-total");
+    if(sum)sum.textContent="总计: "+t.total+" 人民币（"+t.count+" 件）";
+    $("odSum").innerHTML=t.items.length
+      ? "商品：<b>"+esc(product)+"</b><br>规格：<b>"+t.items.map(function(x){return esc(x.plan)+" ×"+x.quantity}).join(" + ")+"</b><br>合计：<b>"+t.total+" 人民币</b>（请按合计金额付款）"
+      : "请先在上方选择至少一种卡密规格";
   }
   renderSum();
   var list = document.getElementById("tierList");
   if (list) list.addEventListener("click", function () { setTimeout(renderSum, 0); });
+  var deviceId;
+  try { deviceId=localStorage.getItem("shop_device_id");
+    if(!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(deviceId||"")){deviceId=uuid();localStorage.setItem("shop_device_id",deviceId)}
+  } catch(e){deviceId=uuid()}
 
   function showErr(m) { var e = $("odErr"); e.textContent = m; e.style.display = m ? "block" : "none"; }
 
@@ -150,8 +172,8 @@
     showErr("");
     if (!configured) { showErr("订单功能尚未配置完成，请直接联系管理员。"); return; }
     if ($("odHp").value) return; // 机器人
-    var t = currentTier();
-    if (!t || !(t.price > 0)) { showErr("请先在上方选择商品规格。"); return; }
+    var t = selection();
+    if (!t.items.length || !t.valid || !(t.total > 0)) { showErr("请选择卡密规格，单次最多 20 件，每项数量为 1–20。"); return; }
     var contact = $("odContact").value.trim();
     if (contact.length < 2) { showErr("请填写联系方式。"); return; }
     if (!file) { showErr("请上传付款截图。"); return; }
@@ -164,8 +186,10 @@
       var fd = new FormData();
       fd.append("token", tsToken);
       fd.append("product", product);
-      fd.append("plan", t.plan);
-      fd.append("price", String(t.price));
+      fd.append("items", JSON.stringify(t.items));
+      fd.append("price", String(t.total));
+      fd.append("device_id", deviceId);
+      fd.append("device_info", (navigator.userAgent || "未知设备").slice(0, 200));
       fd.append("contact_type", $("odType").value);
       fd.append("contact", contact);
       fd.append("receipt", blob, "receipt.jpg");
@@ -191,6 +215,9 @@
         m === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" :
         m === "captcha" ? "人机验证失败或已过期，请重新验证后再提交。" :
         m === "busy" ? "当前订单较多，请几分钟后再试。" :
+        m === "blocked" ? "此浏览器已被管理员限制提交订单。" :
+        m === "cooldown" ? "同一设备每 10 分钟只能提交一次订单，请稍后再试。" :
+        m === "price" || m === "items" ? "规格或价格有误，请刷新页面重新选择。" :
         "提交失败，请检查网络后重试；如反复失败请直接联系管理员。"
       );
       resetTs();

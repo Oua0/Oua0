@@ -188,7 +188,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
             <label>显示 <select id="ps"><option>10</option><option>25</option><option>50</option></select> 条</label>
             <label>搜索 <input id="q" placeholder="订单号 / 联系方式"></label>
           </div>
-          <div class="tw"><table><thead><tr><th>#</th><th>商品</th><th>规格</th><th>订单号</th><th>联系方式</th><th>金额</th><th>时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="tb"></tbody></table></div>
+          <div class="tw"><table><thead><tr><th>#</th><th>商品</th><th>规格</th><th>订单号</th><th>联系方式</th><th>金额</th><th>时间</th><th>设备</th><th>状态</th><th>操作</th></tr></thead><tbody id="tb"></tbody></table></div>
           <div class="pg"><span id="pgInfo"></span><div><button id="pv">上一页</button><button id="nx">下一页</button></div></div>
         </div>
       </div>
@@ -209,6 +209,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
         <button class="btn ghost" id="mCopyN">复制订单号</button>
         <button class="btn ghost" id="mRevert" style="display:none">改回待发货</button>
         <button class="btn" id="mSave">标记已发货</button>
+        <button class="btn ghost" id="mBlock" style="display:none">拉黑此设备</button>
         <button class="btn danger" id="mDelete">删除订单</button>
       </div>
     </div>
@@ -222,7 +223,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
 (function(){
   var cfg=window.SHOP_CONFIG||{}, BASE=(cfg.SUPABASE_URL||"").replace(/\/+$/,""), KEY=cfg.SUPABASE_ANON_KEY||"";
   var $=function(i){return document.getElementById(i)};
-  var token=null, orders=[], view="overview", pageSize=10, page=1, shots={}, cur=null, lastNew=null, timer=null;
+  var token=null, orders=[], blockedDevices={}, view="overview", pageSize=10, page=1, shots={}, cur=null, lastNew=null, timer=null;
   var TITLES={overview:"概览",new:"待发货",done:"已发货",all:"全部订单"};
   var I_EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var I_COPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>';
@@ -268,8 +269,15 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
       orders=j;
       var n=orders.filter(function(o){return o.status==="new"}).length;
       if(lastNew!==null&&n>lastNew)toast("🔔 有 "+(n-lastNew)+" 个新订单");
-      lastNew=n;render();
+      lastNew=n;render();loadBlocks();
     }).catch(function(){if(!silent)toast("网络错误")});
+  }
+
+  function loadBlocks(){
+    fetch(BASE+"/rest/v1/shop_blocked_devices?select=device_id&limit=1000",{headers:hdr()})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(rows){blockedDevices={};rows.forEach(function(x){blockedDevices[x.device_id]=true});render()})
+    .catch(function(){toast("设备黑名单读取失败，请确认已执行新 SQL")});
   }
 
   function stats(){
@@ -331,9 +339,10 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
         '<td data-label="联系方式">'+esc(o.contact_type)+'：'+esc(o.contact)+'</td>'+
         '<td data-label="金额">'+esc(o.price)+' 元</td>'+
         '<td data-label="时间">'+esc(fmt(o.created_at))+'</td>'+
+        '<td data-label="设备" title="'+esc((o.device_info||'')+' | '+(o.device_id||''))+'">'+(o.device_id?'<span class="mono">'+esc(o.device_id.slice(0,12))+'…</span>'+(blockedDevices[o.device_id]?' 🔒':''):'旧订单无设备记录')+'</td>'+ 
         '<td data-label="状态"><span class="chip '+(d?"done":"new")+'">'+(d?"已发货":"待发货")+'</span></td>'+
         '<td class="act" data-label="操作"><button class="ic" data-act="open" title="详情 / 发货">'+I_EYE+'</button><button class="ic" data-act="copyc" title="复制联系方式">'+I_COPY+'</button><button class="ic danger" data-act="delete" title="删除订单" aria-label="删除订单">'+I_DELETE+'</button></td></tr>';
-    }).join(""):'<tr><td colspan="9" class="empty" style="display:block">没有订单</td></tr>';
+    }).join(""):'<tr><td colspan="10" class="empty" style="display:block">没有订单</td></tr>';
     $("pgInfo").textContent="共 "+rows.length+" 条 · 第 "+page+" / "+pages+" 页";
     $("pv").disabled=page<=1;$("nx").disabled=page>=pages;
   }
@@ -364,10 +373,10 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
   function openModal(o){
     cur=o;$("mNo").textContent=o.order_no;
     var kv=function(k,v){return '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>'};
-    $("mInfo").innerHTML=kv("商品",esc(o.product))+kv("规格",esc(o.plan))+kv("金额",'<span style="color:var(--amber)">'+esc(o.price)+' 元</span>')+kv(esc(o.contact_type),esc(o.contact))+kv("提交时间",esc(new Date(o.created_at).toLocaleString("zh-CN",{hour12:false})))+kv("状态",o.status==="done"?'<span class="chip done">已发货</span>':'<span class="chip new">待发货</span>');
+    $("mInfo").innerHTML=kv("商品",esc(o.product))+kv("规格",esc(o.plan))+kv("金额",'<span style="color:var(--amber)">'+esc(o.price)+' 元</span>')+kv(esc(o.contact_type),esc(o.contact))+kv("提交时间",esc(new Date(o.created_at).toLocaleString("zh-CN",{hour12:false})))+kv("提交设备",o.device_id?esc(o.device_info||"未提供浏览器信息")+'<br><span class="mono" title="浏览器生成的设备标识哈希">'+esc(o.device_id)+'</span>'+(blockedDevices[o.device_id]?"（已拉黑）":""):"旧订单无设备记录")+kv("状态",o.status==="done"?'<span class="chip done">已发货</span>':'<span class="chip new">待发货</span>');
     $("mDl").value=o.delivery||"";
     $("mSave").textContent=o.status==="done"?"保存发货内容":"标记已发货";
-    $("mSave").disabled=false;$("mDelete").disabled=false;$("mRevert").style.display=o.status==="done"?"":"none";
+    $("mSave").disabled=false;$("mDelete").disabled=false;$("mBlock").style.display=o.device_id?"":"none";$("mBlock").textContent=blockedDevices[o.device_id]?"解除设备拉黑":"拉黑此设备";$("mRevert").style.display=o.status==="done"?"":"none";
     var img=$("mShot");img.removeAttribute("src");img.alt="加载截图中…";img.setAttribute("data-path",o.receipt_path);loadShot(img);
     $("md").style.display="flex";document.body.style.overflow="hidden";
   }
@@ -376,6 +385,17 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
   $("md").addEventListener("click",function(e){if(e.target===this)closeModal()});
   $("mCopyC").onclick=function(){if(cur)copy(cur.contact)};
   $("mCopyN").onclick=function(){if(cur)copy(cur.order_no)};
+  $("mBlock").onclick=function(){
+    if(!cur||!cur.device_id)return;
+    var id=cur.device_id, block=!blockedDevices[id], btn=this;
+    if(!window.confirm((block?"拉黑":"解除拉黑")+"此订单提交设备？\n订单号："+cur.order_no+"\n设备："+id+"\n注意：同设备的其他订单也会受到影响。"))return;
+    btn.disabled=true;
+    fetch(BASE+"/rest/v1/rpc/set_shop_device_block",{method:"POST",headers:hdr(),body:JSON.stringify({p_device_id:id,p_blocked:block})})
+    .then(function(r){if(!r.ok)throw new Error("block failed");return r.json()})
+    .then(function(ok){if(ok!==true)throw new Error("not confirmed");blockedDevices[id]=block;toast(block?"设备已拉黑":"已解除拉黑");render();if(cur)openModal(cur)})
+    .catch(function(){toast("操作失败，请确认已运行新 SQL")})
+    .then(function(){btn.disabled=false});
+  };
   var deleting=false;
   $("mDelete").onclick=function(){if(cur)deleteOrder(cur,this)};
   function deleteOrder(o,btn){
