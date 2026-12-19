@@ -7,6 +7,7 @@ const json = (status: number, data: Record<string, unknown>) => new Response(JSO
 const catalog: Record<string, Record<string, number>> = {
   CZK: { '3天(容器/一体)':14, '7天(容器/一体)':26, '30天(容器/一体)':62, '永久(容器)':50, '永久(一体)':75 },
   ASHESZ: { '3天':18, '7天':28, '10天':40, '15天':46, '30天':75, '60天':110, '90天':160, '永久':420 },
+  FKER: { '3天':18, '7天':28, '14天':50, '31天':70, '永久':140 },
   'Sacred Modz': { '3天':16, '7天':24, '15天':40, '30天':60, '60天':80, '90天':105, '永久':208 },
 };
 const te = new TextEncoder();
