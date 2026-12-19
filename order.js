@@ -46,7 +46,7 @@
     '<label class="od-label">你的联系方式</label>' +
     '<div class="od-row"><select id="odType"><option>QQ</option><option>微信</option><option>Telegram</option><option>邮箱</option></select>' +
     '<input type="text" id="odContact" maxlength="100" placeholder="填写账号 / 号码" autocomplete="off"></div>' +
-    '<div class="od-tip" style="margin-top:8px">发货后会自动发邮件提醒(格式必须为xxxx@qq.com)：建议选QQ发货后会发到你的QQ邮箱，请保持QQ邮箱提醒开启</div>' +
+    '<div class="od-tip" style="margin-top:8px">发货后会自动发邮件提醒(格式必须为3251602903纯qq号数字形式)：建议选QQ发货后会发到你的QQ邮箱，请保持QQ邮箱提醒开启</div>' +
     '<label class="od-label">付款截图</label>' +
     '<label class="od-file"><span id="odFileTxt">点击选择截图（JPG / PNG）</span><input type="file" id="odFile" accept="image/*"></label>' +
     '<img class="od-prev" id="odPrev" alt="截图预览">' +
