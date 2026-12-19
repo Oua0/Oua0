@@ -32,6 +32,7 @@ button.ghost{background:none;color:#ccc;border:1px solid #333;font-weight:normal
 .acts{display:flex;gap:8px;margin-top:10px}
 .acts button{flex:1;padding:10px;font-size:14px}
 .shot{display:block;margin-top:10px;max-width:100%;max-height:300px;border:1px solid #333;cursor:zoom-in}
+.dl{display:block;width:100%;min-height:54px;margin-top:10px;resize:vertical;font-size:14px}
 .empty{color:#777;text-align:center;padding:40px 0}
 #zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;align-items:center;justify-content:center;padding:10px}
 #zoom img{max-width:100%;max-height:100%}
@@ -106,6 +107,7 @@ button.ghost{background:none;color:#ccc;border:1px solid #333;font-weight:normal
         '<div class="line"><b>'+esc(o.product)+'</b> · '+esc(o.plan)+' · <span class="price">'+esc(o.price)+' 元</span></div>'+
         '<div class="line">'+esc(o.contact_type)+'：<b>'+esc(o.contact)+'</b></div>'+
         '<img class="shot" alt="付款截图" data-path="'+esc(o.receipt_path)+'">'+
+        '<textarea class="dl" placeholder="发货内容（卡密，选填；买家查询订单时可见）">'+esc(o.delivery)+'</textarea>'+
         '<div class="acts"><button class="ghost" data-act="copy">复制联系方式</button>'+
         '<button data-act="toggle">'+(o.status==="done"?"改回待发货":"标记已发货")+'</button></div></div>';
     }).join("");
@@ -130,8 +132,10 @@ button.ghost{background:none;color:#ccc;border:1px solid #333;font-weight:normal
     }
     if(act==="toggle"){
       var ns=o.status==="done"?"new":"done"; t.disabled=true;
-      fetch(BASE+"/rest/v1/orders?id=eq."+encodeURIComponent(o.id),{method:"PATCH",headers:Object.assign({Prefer:"return=minimal"},hdr()),body:JSON.stringify({status:ns})})
-      .then(function(r){ if(r.ok){o.status=ns;render()} else {t.disabled=false;alert("操作失败")} });
+      var patch={status:ns};
+      if(ns==="done"){patch.delivery=card.querySelector(".dl").value.trim()||null;patch.done_at=new Date().toISOString()}
+      fetch(BASE+"/rest/v1/orders?id=eq."+encodeURIComponent(o.id),{method:"PATCH",headers:Object.assign({Prefer:"return=minimal"},hdr()),body:JSON.stringify(patch)})
+      .then(function(r){ if(r.ok){o.status=ns;if(ns==="done")o.delivery=patch.delivery;render()} else {t.disabled=false;alert("操作失败")} });
     }
   });
   $("zoom").onclick=function(){this.style.display="none"};

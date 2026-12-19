@@ -51,13 +51,14 @@
     '<input class="od-hp" type="text" id="odHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
     '<div class="od-err" id="odErr"></div>' +
     '<button class="od-btn" id="odBtn" type="button">提交订单</button>' +
+    '<div class="od-tip" style="text-align:center">已经提交过？<a href="query.html" style="color:var(--accent,#18d968)">查询订单</a></div>' +
     '</div>' +
     '<div class="od-ok" id="odOk">' +
     '<div class="od-title">订单已提交</div>' +
     '<div class="od-sub">你的订单号</div>' +
     '<div class="od-no" id="odNo"></div>' +
     '<button class="od-copy" id="odCopy" type="button">复制订单号</button>' +
-    '<div class="od-tip">请截图或复制保存订单号，联系管理员时报上这个号。<br>管理员核对收款后会按处理时间联系你发货，请耐心等待。</div>' +
+    '<div class="od-tip">请截图或复制保存订单号，联系管理员时报上这个号。<br>管理员核对收款后会按处理时间联系你发货，请耐心等待。<br><a id="odQ" href="query.html" style="color:var(--accent,#18d968)">查询订单状态 →</a></div>' +
     '</div>';
   anchor.parentNode.insertBefore(wrap, anchor);
 
@@ -159,6 +160,7 @@
       return r.json();
     }).then(function (no) {
       $("odNo").textContent = no;
+      $("odQ").href = "query.html?no=" + encodeURIComponent(no);
       $("odForm").style.display = "none";
       $("odOk").style.display = "block";
       wrap.scrollIntoView({ behavior: "smooth", block: "center" });

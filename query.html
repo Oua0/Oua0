@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>查询订单</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050505;color:#eee;font-family:"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px}
+h1{font-size:22px;margin-bottom:6px}
+.sub{font-size:13px;color:#999;line-height:1.6;margin-bottom:18px}
+.row{display:flex;gap:8px}
+input,button{font:inherit;border-radius:0;outline:none}
+input{flex:1;min-width:0;background:#0c0c0c;color:#fff;border:1px solid #333;padding:13px;font-size:16px;text-transform:uppercase}
+input:focus{border-color:#18d968}
+button{background:#18d968;color:#04100a;border:0;font-weight:bold;padding:0 22px;cursor:pointer}
+button[disabled]{opacity:.55}
+#msg{color:#ff6b6b;font-size:13px;margin-top:12px;min-height:18px}
+.card{display:none;background:#171717;border:1px solid #292929;padding:16px;margin-top:16px;line-height:1.8;font-size:14px}
+.no{font-family:monospace;font-size:18px;font-weight:bold;color:#18d968}
+.st{display:inline-block;padding:3px 10px;font-size:13px;font-weight:bold;margin:8px 0}
+.st.new{background:#3a2f00;color:#ffcc00}.st.done{background:#06301a;color:#18d968}
+.dl{margin-top:12px;padding:12px;background:#0c0c0c;border:1px solid #18d968;word-break:break-all;white-space:pre-wrap;font-family:monospace;font-size:15px}
+.cp{margin-top:10px;width:100%;padding:11px;background:none;border:1px solid #18d968;color:#18d968;font-weight:normal}
+.tip{color:#aaa;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>查询订单</h1>
+  <div class="sub">输入提交订单后得到的订单号，查看处理进度。</div>
+  <div class="row"><input id="no" maxlength="20" placeholder="例如 20261219-AB12CD" autocomplete="off"><button id="go">查询</button></div>
+  <div id="msg"></div>
+  <div class="card" id="card"></div>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+  var cfg=window.SHOP_CONFIG||{}, BASE=(cfg.SUPABASE_URL||"").replace(/\/+$/,""), KEY=cfg.SUPABASE_ANON_KEY||"";
+  var $=function(i){return document.getElementById(i)};
+  function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function show(o){
+    var c=$("card");c.innerHTML="";
+    c.appendChild(mk("div","no",o.order_no));
+    c.appendChild(mk("div",null,o.product+" · "+o.plan+" · "+o.price+" 元"));
+    c.appendChild(mk("div",null,"提交时间："+new Date(o.created_at).toLocaleString("zh-CN",{hour12:false})));
+    var done=o.status==="done";
+    c.appendChild(mk("div","st "+(done?"done":"new"),done?"已发货":"待处理"));
+    if(!done){c.appendChild(mk("div","tip","已收到订单，管理员核对收款后会发货，请稍后再来查询。"))}
+    else if(o.delivery){
+      c.appendChild(mk("div",null,"发货内容："));
+      c.appendChild(mk("div","dl",o.delivery));
+      var b=mk("button","cp","复制");b.type="button";
+      b.onclick=function(){
+        function ok(){b.textContent="已复制";setTimeout(function(){b.textContent="复制"},1500)}
+        if(navigator.clipboard)navigator.clipboard.writeText(o.delivery).then(ok,function(){});
+      };
+      c.appendChild(b);
+    } else c.appendChild(mk("div","tip","已发货，请查收你留的"+o.contact_type+"（"+o.contact_mask+"）上的消息。"));
+    c.style.display="block";
+  }
+  function query(){
+    var v=$("no").value.trim().toUpperCase();$("msg").textContent="";$("card").style.display="none";
+    if(!/^\d{8}-[A-Z0-9]{6}$/.test(v)){$("msg").textContent="订单号格式不对，应类似 20261219-AB12CD";return}
+    var h={apikey:KEY,"Content-Type":"application/json"};if(KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+KEY;
+    $("go").disabled=true;
+    fetch(BASE+"/rest/v1/rpc/query_order",{method:"POST",headers:h,body:JSON.stringify({p_order_no:v})})
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(o){if(!o)$("msg").textContent="没有找到这个订单号，请核对后重试。";else show(o)})
+    .catch(function(){$("msg").textContent="查询失败，请稍后重试。"})
+    .then(function(){$("go").disabled=false});
+  }
+  $("go").onclick=query;
+  $("no").addEventListener("keydown",function(e){if(e.key==="Enter")query()});
+  var m=/[?&]no=([^&]+)/.exec(location.search);if(m){$("no").value=decodeURIComponent(m[1]);query()}
+})();
+</script>
+</body>
+</html>
