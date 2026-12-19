@@ -91,6 +91,10 @@ td.no{font-family:var(--mono);color:var(--g);font-weight:700}
 .ic{width:34px;height:34px;border-radius:50%;border:1px solid rgba(24,217,104,.5);background:none;color:var(--g);display:inline-grid;place-items:center;margin:0 2px}
 .ic svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic:hover{background:var(--gd)}
+.ic.danger{color:#ff7474;border-color:rgba(255,116,116,.5)}
+.ic.danger:hover{background:rgba(255,116,116,.12)}
+.btn.danger{background:#b93030;color:#fff}
+.btn.danger:hover{background:#d33b3b}
 .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;color:var(--mute);font-size:13px}
 .pg div{display:flex;gap:8px}
 .pg button{background:#0b0b0b;border:1px solid var(--line);border-radius:8px;padding:7px 14px;color:var(--text)}
@@ -205,6 +209,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
         <button class="btn ghost" id="mCopyN">复制订单号</button>
         <button class="btn ghost" id="mRevert" style="display:none">改回待发货</button>
         <button class="btn" id="mSave">标记已发货</button>
+        <button class="btn danger" id="mDelete">删除订单</button>
       </div>
     </div>
   </div>
@@ -221,6 +226,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
   var TITLES={overview:"概览",new:"待发货",done:"已发货",all:"全部订单"};
   var I_EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var I_COPY='<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>';
+  var I_DELETE='<svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"/></svg>';
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function hdr(){var h={apikey:KEY,"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;else if(KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+KEY;return h}
   function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},2200)}
@@ -326,7 +332,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
         '<td data-label="金额">'+esc(o.price)+' 元</td>'+
         '<td data-label="时间">'+esc(fmt(o.created_at))+'</td>'+
         '<td data-label="状态"><span class="chip '+(d?"done":"new")+'">'+(d?"已发货":"待发货")+'</span></td>'+
-        '<td class="act" data-label="操作"><button class="ic" data-act="open" title="详情 / 发货">'+I_EYE+'</button><button class="ic" data-act="copyc" title="复制联系方式">'+I_COPY+'</button></td></tr>';
+        '<td class="act" data-label="操作"><button class="ic" data-act="open" title="详情 / 发货">'+I_EYE+'</button><button class="ic" data-act="copyc" title="复制联系方式">'+I_COPY+'</button><button class="ic danger" data-act="delete" title="删除订单" aria-label="删除订单">'+I_DELETE+'</button></td></tr>';
     }).join(""):'<tr><td colspan="9" class="empty" style="display:block">没有订单</td></tr>';
     $("pgInfo").textContent="共 "+rows.length+" 条 · 第 "+page+" / "+pages+" 页";
     $("pv").disabled=page<=1;$("nx").disabled=page>=pages;
@@ -348,7 +354,9 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
   document.addEventListener("click",function(e){
     var t=e.target.closest("[data-act]");if(!t)return;
     var o=findOrder(t);if(!o)return;
-    if(t.getAttribute("data-act")==="copyc"){e.stopPropagation();copy(o.contact);return}
+    var act=t.getAttribute("data-act");
+    if(act==="copyc"){e.stopPropagation();copy(o.contact);return}
+    if(act==="delete"){e.stopPropagation();deleteOrder(o,t);return}
     openModal(o);
   });
 
@@ -359,7 +367,7 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
     $("mInfo").innerHTML=kv("商品",esc(o.product))+kv("规格",esc(o.plan))+kv("金额",'<span style="color:var(--amber)">'+esc(o.price)+' 元</span>')+kv(esc(o.contact_type),esc(o.contact))+kv("提交时间",esc(new Date(o.created_at).toLocaleString("zh-CN",{hour12:false})))+kv("状态",o.status==="done"?'<span class="chip done">已发货</span>':'<span class="chip new">待发货</span>');
     $("mDl").value=o.delivery||"";
     $("mSave").textContent=o.status==="done"?"保存发货内容":"标记已发货";
-    $("mSave").disabled=false;$("mRevert").style.display=o.status==="done"?"":"none";
+    $("mSave").disabled=false;$("mDelete").disabled=false;$("mRevert").style.display=o.status==="done"?"":"none";
     var img=$("mShot");img.removeAttribute("src");img.alt="加载截图中…";img.setAttribute("data-path",o.receipt_path);loadShot(img);
     $("md").style.display="flex";document.body.style.overflow="hidden";
   }
@@ -368,6 +376,30 @@ textarea{width:100%;min-height:92px;resize:vertical;background:#0b0b0b;border:1p
   $("md").addEventListener("click",function(e){if(e.target===this)closeModal()});
   $("mCopyC").onclick=function(){if(cur)copy(cur.contact)};
   $("mCopyN").onclick=function(){if(cur)copy(cur.order_no)};
+  var deleting=false;
+  $("mDelete").onclick=function(){if(cur)deleteOrder(cur,this)};
+  function deleteOrder(o,btn){
+    if(deleting||!window.confirm("确定删除订单「"+o.order_no+"」吗？删除后买家无法再查询，且无法恢复。"))return;
+    deleting=true;btn.disabled=true;
+    fetch(BASE+"/rest/v1/orders?id=eq."+encodeURIComponent(o.id)+"&select=id",{
+      method:"DELETE",headers:Object.assign({Prefer:"return=representation"},hdr())
+    }).then(function(r){
+      if(!r.ok)throw new Error("delete failed: "+r.status);
+      return r.json();
+    }).then(function(rows){
+      if(!Array.isArray(rows)||!rows.some(function(row){return row.id===o.id}))throw new Error("order not deleted");
+      orders=orders.filter(function(row){return row.id!==o.id});
+      lastNew=orders.filter(function(row){return row.status==="new"}).length;
+      if(cur&&cur.id===o.id)closeModal();
+      render();toast("订单已删除");
+      if(!o.receipt_path)return;
+      return fetch(BASE+"/storage/v1/object/receipts/"+encodeURIComponent(o.receipt_path),{
+        method:"DELETE",headers:hdr()
+      }).then(function(r){if(!r.ok)toast("订单已删除，但截图清理失败（"+r.status+"）")})
+      .catch(function(){toast("订单已删除，但截图清理失败")});
+    }).catch(function(){toast("删除失败，请刷新后重试")})
+    .then(function(){deleting=false;btn.disabled=false});
+  }
   function loadShot(img){
     var p=img.getAttribute("data-path");
     if(shots[p]){img.src=shots[p];return}
