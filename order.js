@@ -182,7 +182,7 @@
       });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok || !j.order_no) throw new Error(j.error || "order");
+        if (!r.ok || !j.order_no) throw new Error((j.error || "unknown") + " (HTTP " + r.status + ")");
         return j.order_no;
       });
     }).then(function (no) {
@@ -192,15 +192,16 @@
       $("odOk").style.display = "block";
       wrap.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(function (e) {
-      var m = e && e.message;
+      var m = e && e.message || "network";
+      var code = m.split(" (")[0];
       showErr(
-        m === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" :
-        m === "captcha" ? "人机验证失败或已过期，请重新验证后再提交。" :
-        m === "busy" ? "当前订单较多，请几分钟后再试。" :
-        m === "blocked" ? "此浏览器已被管理员限制提交订单。" :
-        m === "cooldown" ? "同一设备每 10 分钟只能提交一次订单，请稍后再试。" :
-        m === "price" || m === "items" ? "规格或价格有误，请刷新页面重新选择。" :
-        "提交失败，请检查网络后重试；如反复失败请直接联系管理员。"
+        code === "img" ? "这张图片无法读取，请换成 JPG 或 PNG 截图。" :
+        code === "captcha" ? "人机验证失败或已过期，请重新验证后再提交。" :
+        code === "busy" ? "当前订单较多，请几分钟后再试。" :
+        code === "blocked" ? "此浏览器已被管理员限制提交订单。" :
+        code === "cooldown" ? "同一设备每 10 分钟只能提交一次订单，请稍后再试。" :
+        code === "price" || code === "items" ? "规格或价格有误，请刷新页面重新选择。" :
+        "提交未完成（" + m + "），请将错误代码告知管理员；先在查询页确认是否已有订单，不要重复付款。"
       );
       resetTs();
       btn.disabled = false; btn.textContent = "提交订单"; busy = false;
