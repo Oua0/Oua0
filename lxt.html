@@ -8,8 +8,8 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background-color: #050505; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
   .top-bar { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; }
-  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; }
-  .top-logo img { width:120px; height:120px; object-fit:contain; display:block; flex:0 0 120px; }
+  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; display:flex; align-items:center; gap:12px; line-height:1.2; }
+  .top-logo img { width:44px; height:44px; object-fit:contain; display:block; flex:0 0 44px; }
   .top-logo span { color: #00ff66; }
   .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 120px; }
   .section-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
@@ -61,6 +61,8 @@
   .compat-how{color:#ccc;margin-top:3px;}
   .compat-how a{color:#62e99a;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:4px;}
   .compat-warning{color:#ff8d8d;margin-top:7px;font-weight:700;}
+  .framework-notice{margin:0 0 18px;padding:13px 14px;border:1px solid rgba(0,174,255,.32);border-radius:10px;background:linear-gradient(135deg,rgba(0,174,255,.10),rgba(0,92,255,.04));color:#cfeaff;font-size:13px;line-height:1.65;font-weight:700;}
+  .framework-notice strong{color:#7fd8ff;}
 
 </style>
 <style>
@@ -455,6 +457,7 @@ body {
       <div class="compat-how">怎样判断？<a href="selftest.html">点我跳转</a></div>
       <div class="compat-warning">现在所有想买的用户必须先自测，不论什么机型，购买后无法使用不退款。</div>
     </div>
+    <div class="framework-notice"><strong>⚠️注意:</strong>注入版本并非仅root可使用，非root设备可以使用框架游玩</div>
     <div class="tier-list" id="tierList">
   <div class="tier-item" data-price="17" onclick="selectTier(this)">
     <div class="tier-left"><div class="cart-icon"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg></div>3天(注入)</div>
