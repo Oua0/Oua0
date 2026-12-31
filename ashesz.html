@@ -8,7 +8,8 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background-color: #050505; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #fff; min-height: 100vh; display: flex; flex-direction: column; }
   .top-bar { display: flex; align-items: center; padding: 20px; border-bottom: 1px solid #1a1a1a; }
-  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; }
+  .top-logo { font-family: 'Share Tech Mono', monospace; font-size: 24px; font-weight: bold; letter-spacing: 2px; color: #fff; display:flex; align-items:center; gap:12px; line-height:1.2; }
+  .top-logo img { width:44px; height:44px; object-fit:contain; display:block; flex:0 0 44px; }
   .top-logo span { color: #00ff66; }
   .container { padding: 20px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; padding-bottom: 120px; }
   .section-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
@@ -443,7 +444,7 @@ body {
 </head>
 <body>
   <header class="top-bar">
-    <div class="top-logo"><span>⚡</span> ASHESZ 购买界面</div>
+    <div class="top-logo"><img src="ashesz_icon.png" alt="ASHESZ"> ASHESZ 购买界面</div>
   </header>
   <div class="container">
     <div class="section-title">选择您的级别</div>
